@@ -1,0 +1,6 @@
+{
+  "name": "PhilLedger - Philippine Government Accounting & Procurement System",
+  "description": "Comprehensive digitization of official Philippine Government Accounting Manual (GAM) appendices: PR (App 60), PO (App 61), DV (App 32), JEV (App 36), RCI (App 38), General Ledger (App 5), Subsidiary Ledger (App 6), Supplies Ledger Card (App 57), Stock Card (App 58), and Liquidation Report (App 44) with Supabase schema, A4 print layouts, and live calculations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

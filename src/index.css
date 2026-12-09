@@ -1,0 +1,609 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #bae6fd;
+    color: #0f172a;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Luminous Frutiger Aero Sky-to-Mint-to-Cyan Backdrop + Faint Architectural Grid (Screen Only) */
+@media screen {
+  .bg-archival-noise {
+    position: relative;
+    isolation: isolate;
+    background-color: #bae6fd;
+    background-image: linear-gradient(135deg, #bae6fd 0%, #d1fae5 50%, #a5f3fc 100%);
+    background-attachment: fixed;
+  }
+
+  .bg-archival-noise::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(14, 116, 144, 0.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14, 116, 144, 0.065) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-mask-image:
+      radial-gradient(ellipse 95% 90% at 50% 8%, #000 38%, rgba(0, 0, 0, 0.5) 72%, transparent 100%),
+      linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 55%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(ellipse 95% 90% at 50% 8%, #000 38%, rgba(0, 0, 0, 0.5) 72%, transparent 100%),
+      linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 55%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .bg-archival-noise::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 75% 460px at 18% 0%, rgba(14, 165, 233, 0.22), transparent 70%),
+      radial-gradient(ellipse 70% 460px at 84% 10%, rgba(16, 185, 129, 0.22), transparent 70%),
+      radial-gradient(ellipse 60% 380px at 52% 95%, rgba(34, 211, 238, 0.2), transparent 72%);
+  }
+
+  /* Frutiger Aero Pass-Through & Long Pause Refractive Bubbles (Screen Only) */
+  .aero-bubble {
+    position: absolute;
+    border-radius: 9999px;
+    overflow: hidden;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    -webkit-backdrop-filter: url(#aero-bubble-refraction);
+    backdrop-filter: url(#aero-bubble-refraction);
+    border: 1px solid rgba(255, 255, 255, 0.56);
+    background:
+      radial-gradient(
+        circle at 24% 22%,
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(255, 255, 255, 0.2) 10%,
+        rgba(255, 255, 255, 0) 24%
+      ),
+      radial-gradient(
+        circle at 76% 78%,
+        rgba(165, 243, 252, 0.16) 0%,
+        rgba(110, 231, 183, 0.11) 18%,
+        rgba(255, 255, 255, 0) 38%
+      ),
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 255, 255, 0) 70%,
+        rgba(34, 211, 238, 0.08) 88%,
+        rgba(16, 185, 129, 0.1) 95%,
+        rgba(255, 255, 255, 0.32) 100%
+      );
+    box-shadow:
+      inset 0 0 10px rgba(34, 211, 238, 0.12),
+      inset 2px 3px 6px rgba(255, 255, 255, 0.52),
+      inset -3px -4px 8px rgba(16, 185, 129, 0.12),
+      0 6px 16px -6px rgba(14, 165, 233, 0.1);
+  }
+
+  .aero-bubble::after {
+    content: "";
+    position: absolute;
+    top: 11%;
+    left: 17%;
+    width: 28%;
+    height: 14%;
+    border-radius: 9999px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(255, 255, 255, 0.64) 0%,
+      rgba(255, 255, 255, 0) 72%
+    );
+    transform: rotate(-28deg);
+    pointer-events: none;
+  }
+
+  .aero-pass-1 {
+    animation: aeroPassAcrossA 38s linear 2s infinite;
+  }
+
+  .aero-pass-2 {
+    animation: aeroPassAcrossB 44s linear 15s infinite;
+  }
+
+  .aero-pass-3 {
+    animation: aeroPassReverse 48s linear 29s infinite;
+  }
+
+  /* ~7s gentle pass across page, then parked off-screen quietly for ~31s */
+  @keyframes aeroPassAcrossA {
+    0% {
+      opacity: 0;
+      transform: translate3d(0px, 0px, 0) scale(0.96);
+    }
+    2% {
+      opacity: 0.64;
+    }
+    7% {
+      transform: translate3d(34vw, -22px, 0) scale(1);
+    }
+    13% {
+      transform: translate3d(72vw, 14px, 0) scale(1.03);
+    }
+    17% {
+      opacity: 0.6;
+    }
+    19% {
+      opacity: 0;
+      transform: translate3d(calc(100vw + 220px), -14px, 0) scale(0.98);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(100vw + 220px), -14px, 0) scale(0.98);
+    }
+  }
+
+  /* ~7s diagonal breeze pass across lower-mid page, then parked off-screen quietly for ~37s */
+  @keyframes aeroPassAcrossB {
+    0% {
+      opacity: 0;
+      transform: translate3d(0px, 0px, 0) scale(0.96);
+    }
+    2% {
+      opacity: 0.6;
+    }
+    6% {
+      transform: translate3d(36vw, -36px, 0) scale(1.02);
+    }
+    12% {
+      transform: translate3d(74vw, -72px, 0) scale(1);
+    }
+    15.5% {
+      opacity: 0.56;
+    }
+    17% {
+      opacity: 0;
+      transform: translate3d(calc(100vw + 220px), -92px, 0) scale(0.97);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(100vw + 220px), -92px, 0) scale(0.97);
+    }
+  }
+
+  /* ~7.2s gentle right-to-left pass, then parked off-screen quietly for ~40s */
+  @keyframes aeroPassReverse {
+    0% {
+      opacity: 0;
+      transform: translate3d(0px, 0px, 0) scale(0.95);
+    }
+    2% {
+      opacity: 0.62;
+    }
+    6.5% {
+      transform: translate3d(-38vw, 18px, 0) scale(1.01);
+    }
+    12% {
+      transform: translate3d(-76vw, -20px, 0) scale(1.04);
+    }
+    14.5% {
+      opacity: 0.58;
+    }
+    16% {
+      opacity: 0;
+      transform: translate3d(calc(-100vw - 200px), -6px, 0) scale(0.98);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(-100vw - 200px), -6px, 0) scale(0.98);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aero-bubble {
+      display: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+/* Custom Scrollbars */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* GAM Document Preview Desk-Mat Stage (Screen) & Auto-Fit Scaling Architecture */
+.gam-document-container {
+  background-color: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(14px);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+.gam-document-wrapper {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .gam-document-wrapper {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gam-document-wrapper {
+    padding: 2rem;
+  }
+}
+
+/* Outer stage reserves exact scaled dimensions to eliminate phantom overflow */
+.gam-preview-stage {
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.gam-preview-scaler {
+  box-sizing: border-box;
+  will-change: transform;
+}
+
+/* Official COA GAM Document Sheet: Crisp Black 1px Accounting Grid & Pure White Paper */
+.gam-document-sheet,
+.gam-document {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  width: 100%;
+  max-width: 960px;
+  min-width: 0;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  overflow-x: clip;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+}
+
+/* Responsive Fixed Tables inside GAM Sheets: Prevents Right-Edge Clipping */
+.gam-document-sheet table,
+.gam-document table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.gam-document-sheet th,
+.gam-document-sheet td,
+.gam-document th,
+.gam-document td {
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.gam-document-sheet .gam-delete-col:not(.gam-wide-action-col),
+.gam-document .gam-delete-col:not(.gam-wide-action-col) {
+  width: 36px;
+}
+
+.gam-document-sheet .gam-delete-col.gam-wide-action-col,
+.gam-document .gam-delete-col.gam-wide-action-col {
+  width: 84px;
+}
+
+/* Constrain form controls so intrinsic input widths never push past right grid borders */
+.gam-document-sheet input,
+.gam-document-sheet textarea,
+.gam-document-sheet select,
+.gam-document input,
+.gam-document textarea,
+.gam-document select {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  color: #000000;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.gam-document-sheet input[type="date"],
+.gam-document input[type="date"] {
+  font-variant-numeric: tabular-nums;
+}
+
+.gam-document-sheet td input[type="date"]::-webkit-calendar-picker-indicator,
+.gam-document td input[type="date"]::-webkit-calendar-picker-indicator {
+  margin-left: 1px;
+  padding: 0;
+  width: 12px;
+  height: 12px;
+  cursor: pointer;
+}
+
+.gam-document-sheet input[type="number"],
+.gam-document input[type="number"] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Subtle edit indicator on screen (Draft Mode only) */
+@media screen {
+  .gam-document:not(.gam-document-locked) .gam-editable-cell:hover,
+  .gam-document:not(.gam-document-locked) .gam-editable-cell:focus-within {
+    background-color: #ecfdf5;
+    outline: 1px solid #065f46;
+  }
+
+  .gam-document:not(.gam-document-locked) input:invalid {
+    background-color: rgba(254, 242, 242, 0.75);
+    outline: 1px solid rgba(225, 29, 72, 0.45);
+  }
+
+  /* Immutable / Read-Only Committed Record Styling: Crisp Black Ink, Zero Washed-Out Gray */
+  .gam-document-locked fieldset:disabled {
+    opacity: 1 !important;
+  }
+
+  .gam-document-locked input:disabled,
+  .gam-document-locked textarea:disabled,
+  .gam-document-locked select:disabled {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+    background-color: transparent !important;
+    cursor: default !important;
+    resize: none !important;
+    border-style: solid !important;
+    border-color: #000000;
+  }
+
+  .gam-document-locked input:disabled.border-none,
+  .gam-document-locked textarea:disabled.border-none,
+  .gam-document-locked select:disabled.border-none {
+    border-style: none !important;
+  }
+
+  .gam-document-locked input[type="checkbox"]:disabled {
+    opacity: 1 !important;
+    accent-color: #000000;
+    cursor: default !important;
+    filter: contrast(1.1);
+  }
+
+  .gam-document-locked input:disabled::placeholder,
+  .gam-document-locked textarea:disabled::placeholder {
+    color: transparent !important;
+  }
+
+  .gam-document-locked .gam-editable-cell:hover,
+  .gam-document-locked .gam-editable-cell:focus-within {
+    background-color: transparent !important;
+    outline: none !important;
+  }
+}
+
+/* PRINT-SPECIFIC CSS STYLESHEET (@media print): Pristine A4 Output */
+@page {
+  size: A4 portrait;
+  margin: 7mm;
+}
+
+@media print {
+  html, body, #root {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+    font-size: 11pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .app-shell,
+  .app-shell main,
+  .app-shell .app-canvas,
+  .bg-archival-noise {
+    position: static !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  .bg-archival-noise::before,
+  .bg-archival-noise::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+  }
+
+  .no-print,
+  .no-print *,
+  .gam-delete-col,
+  .aero-bubbles-layer,
+  .aero-bubble {
+    display: none !important;
+    animation: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .gam-document-container {
+    position: static !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background-color: #ffffff !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  .gam-document-wrapper,
+  .gam-preview-viewport,
+  .gam-preview-stage,
+  .gam-preview-scaler {
+    position: static !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  .gam-document-sheet,
+  .gam-document,
+  .gam-wide-document,
+  .gam-document fieldset {
+    position: static !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    transform: none !important;
+    overflow: visible !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .gam-document.relative {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  .page-break-inside-avoid {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Make form inputs (including locked/disabled ones) look like printed typography */
+  .gam-document input,
+  .gam-document textarea,
+  .gam-document select,
+  .gam-document input:disabled,
+  .gam-document textarea:disabled,
+  .gam-document select:disabled {
+    border-color: #000000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+    resize: none !important;
+    overflow: visible !important;
+  }
+
+  .gam-document input:not([type="checkbox"]),
+  .gam-document textarea,
+  .gam-document select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  .gam-document input[type="date"]::-webkit-calendar-picker-indicator {
+    display: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  .gam-document input[type="date"].gam-print-empty-date {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  .gam-document input[type="number"]::-webkit-inner-spin-button,
+  .gam-document input[type="number"]::-webkit-outer-spin-button {
+    display: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  .gam-document input[type="checkbox"],
+  .gam-document input[type="checkbox"]:disabled {
+    opacity: 1 !important;
+    accent-color: #000000 !important;
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+  }
+
+  /* Remove placeholders on print */
+  ::placeholder {
+    color: transparent !important;
+  }
+
+  /* Force table borders to remain sharp 1px solid black */
+  table {
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  td, th {
+    border-color: #000000 !important;
+  }
+}
