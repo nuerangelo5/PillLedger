@@ -420,6 +420,38 @@ export default function App() {
   };
 
   const activeMeta = getActiveRecordMeta();
+  const latestActiveContextRef = useRef({
+    appendix: activeAppendix,
+    meta: activeMeta,
+    view: currentView
+  });
+  latestActiveContextRef.current = {
+    appendix: activeAppendix,
+    meta: activeMeta,
+    view: currentView
+  };
+
+  // Track drafts explicitly removed by the user from History so background sync does not resurrect them until edited/saved again
+  const deletedHistoryIdsRef = useRef<Set<string>>(new Set());
+
+  const syncDraftIntoHistory = (
+    appendixKey: AppendixKey,
+    data: unknown,
+    options?: { force?: boolean }
+  ) => {
+    const rec = data as { id?: string; is_locked?: boolean } | null | undefined;
+    if (!rec || rec.is_locked) return null;
+    const id = String(rec.id || '');
+    if (id && !options?.force && deletedHistoryIdsRef.current.has(id)) {
+      return null;
+    }
+    if (options?.force && id) {
+      deletedHistoryIdsRef.current.delete(id);
+    }
+    const result = saveDraftToHistory(appendixKey, data);
+    setDraftHistory(result.entries);
+    return result.entry;
+  };
 
   // Debounced auto-save for the currently active document form (with unload/tab-switch flush)
   const draftPersistence = useDebouncedDraftSave({
@@ -429,8 +461,35 @@ export default function App() {
     revision: draftRevisions[activeMeta.table] || 0
   });
 
+  // Automatically record an unlocked form in History as soon as the user opens it
+  useEffect(() => {
+    if (!currentUser || currentView === 'dashboard' || activeMeta.isLocked) {
+      return;
+    }
+    syncDraftIntoHistory(activeAppendix, latestActiveContextRef.current.meta.data);
+  }, [currentUser, currentView, activeAppendix, activeMeta.id, activeMeta.isLocked]);
+
+  // Keep the active unlocked draft's History entry fresh as the user edits fields
+  const activeTableRevision = draftRevisions[activeMeta.table] || 0;
+  useEffect(() => {
+    if (!currentUser || activeMeta.isLocked || activeTableRevision <= 0) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      const latest = latestActiveContextRef.current;
+      if (!latest.meta.isLocked) {
+        syncDraftIntoHistory(latest.appendix, latest.meta.data);
+      }
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [currentUser, activeAppendix, activeMeta.table, activeMeta.isLocked, activeTableRevision]);
+
   const bumpDraftRevision = (table: string) => {
     dirtyTablesRef.current.add(table);
+    const active = latestActiveContextRef.current.meta;
+    if (active.table === table && active.id) {
+      deletedHistoryIdsRef.current.delete(active.id);
+    }
     setDraftRevisions((prev) => ({
       ...prev,
       [table]: (prev[table] || 0) + 1
@@ -453,6 +512,9 @@ export default function App() {
 
   const handleSelectAppendix = (nextAppendix: AppendixKey) => {
     draftPersistence.flushPendingSave();
+    if (currentView !== 'dashboard' && !activeMeta.isLocked) {
+      syncDraftIntoHistory(activeAppendix, activeMeta.data);
+    }
     savePersistedActiveAppendix(nextAppendix);
     setActiveAppendix(nextAppendix);
     setCurrentView(nextAppendix);
@@ -838,6 +900,10 @@ export default function App() {
 
   // Start a fresh, editable draft for the active appendix with a guaranteed unique document number
   const handleNewRecord = () => {
+    draftPersistence.flushPendingSave();
+    if (!activeMeta.isLocked) {
+      syncDraftIntoHistory(activeAppendix, activeMeta.data);
+    }
     const today = todayIso();
     switch (activeAppendix) {
       case 'app60': {
@@ -1190,6 +1256,8 @@ export default function App() {
   // Load realistic University sample into an unlocked draft (with a unique doc number if seed exists)
   const handleLoadSampleDraft = () => {
     if (activeMeta.isLocked) return;
+    draftPersistence.flushPendingSave();
+    syncDraftIntoHistory(activeAppendix, activeMeta.data);
 
     switch (activeAppendix) {
       case 'app60': {
@@ -1626,13 +1694,21 @@ export default function App() {
     }
   };
 
+  const handleOpenHistory = () => {
+    draftPersistence.flushPendingSave();
+    if (currentView !== 'dashboard' && !activeMeta.isLocked) {
+      syncDraftIntoHistory(activeAppendix, activeMeta.data);
+    }
+    setIsHistoryModalOpen(true);
+  };
+
   const handleSaveCurrentDraftToHistory = () => {
     if (activeMeta.isLocked) {
       showNotification('Committed records are already stored in the immutable ledger.', 'warning');
       return;
     }
-    const { entry, entries } = saveDraftToHistory(activeAppendix, activeMeta.data);
-    setDraftHistory(entries);
+    const entry = syncDraftIntoHistory(activeAppendix, activeMeta.data, { force: true });
+    if (!entry) return;
     showNotification(
       entry.missingRequiredCount > 0
         ? `Saved incomplete draft (${entry.documentNo}) to History · ${entry.missingRequiredCount} ${
@@ -1644,12 +1720,14 @@ export default function App() {
   };
 
   const handleOpenHistoryDraft = (entry: DraftHistoryEntry) => {
+    deletedHistoryIdsRef.current.delete(entry.historyId);
     loadRecordIntoAppendix(entry.appendixKey, entry.data, false);
     setIsHistoryModalOpen(false);
     showNotification(`Loaded saved draft: ${entry.documentNo}`, 'success');
   };
 
   const handlePrintHistoryDraft = async (entry: DraftHistoryEntry) => {
+    deletedHistoryIdsRef.current.delete(entry.historyId);
     loadRecordIntoAppendix(entry.appendixKey, entry.data, false);
     setIsHistoryModalOpen(false);
     await new Promise<void>((resolve) => {
@@ -1659,6 +1737,7 @@ export default function App() {
   };
 
   const handleDeleteHistoryDraft = (historyId: string) => {
+    deletedHistoryIdsRef.current.add(historyId);
     setDraftHistory(removeDraftFromHistory(historyId));
     showNotification('Removed draft from History.', 'success');
   };
@@ -2148,6 +2227,9 @@ export default function App() {
 
   const handleLogout = () => {
     draftPersistence.flushPendingSave();
+    if (currentView !== 'dashboard' && !activeMeta.isLocked) {
+      syncDraftIntoHistory(activeAppendix, activeMeta.data);
+    }
     saveSessionUser(null);
     setCurrentUser(null);
     setCurrentView('dashboard');
@@ -2542,7 +2624,7 @@ export default function App() {
               onExportAllPdf={handleExportAllCommittedPdf}
               isExportingBatchPdf={isExportingBatchPdf}
               batchPdfProgress={batchPdfProgress}
-              onOpenHistory={() => setIsHistoryModalOpen(true)}
+              onOpenHistory={handleOpenHistory}
               draftHistoryCount={draftHistory.length}
             />
           ) : (
@@ -2564,7 +2646,7 @@ export default function App() {
             zoomLevel={zoomLevel}
             effectiveScalePct={effectiveScalePct}
             onZoomChange={setZoomLevel}
-            onOpenHistory={() => setIsHistoryModalOpen(true)}
+            onOpenHistory={handleOpenHistory}
             draftHistoryCount={draftHistory.length}
           />
 

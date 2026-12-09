@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from 'react';
 import {
   X,
   History,
@@ -86,6 +86,20 @@ export const DocumentHistoryModal: React.FC<Props> = ({
   const [tab, setTab] = useState<HistoryTab>('drafts');
   const [scope, setScope] = useState<ScopeFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (isOpen && !wasOpenRef.current) {
+      if (activeIsLocked && committedItems.length > 0) {
+        setTab('committed');
+      } else if (draftEntries.length === 0 && committedItems.length > 0) {
+        setTab('committed');
+      } else {
+        setTab('drafts');
+      }
+    }
+    wasOpenRef.current = isOpen;
+  }, [isOpen, activeIsLocked, draftEntries.length, committedItems.length]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -163,7 +177,7 @@ export const DocumentHistoryModal: React.FC<Props> = ({
                 Document History &amp; Incomplete Drafts
               </h2>
               <p className="text-[11px] text-[#334155] truncate">
-                Save incomplete drafts to resume later, check remaining fields, or print any record
+                Opened &amp; edited drafts are saved automatically so you can resume or print anytime
               </p>
             </div>
           </div>
@@ -321,7 +335,7 @@ export const DocumentHistoryModal: React.FC<Props> = ({
                   </p>
                   <p className="text-xs text-[#334155] leading-relaxed">
                     {draftEntries.length === 0
-                      ? 'Save any incomplete form draft here before starting a new record so you can complete remaining fields or print it anytime.'
+                      ? 'Any form draft you open or edit is recorded here automatically so you can complete remaining fields or print it anytime.'
                       : 'Try switching to "All Forms" or clearing the search input.'}
                   </p>
                 </div>
@@ -351,6 +365,16 @@ export const DocumentHistoryModal: React.FC<Props> = ({
                       <span className="font-mono font-bold text-teal-800 tabular-nums break-words">
                         {entry.documentNo}
                       </span>
+                      {entry.historyId === activeRecordId && !activeIsLocked && (
+                        <>
+                          <span className="text-[#334155]/50" aria-hidden="true">
+                            ·
+                          </span>
+                          <span className="text-[11px] font-semibold text-sky-800">
+                            Currently Open
+                          </span>
+                        </>
+                      )}
                       <span className="text-[#334155]/50" aria-hidden="true">
                         ·
                       </span>
