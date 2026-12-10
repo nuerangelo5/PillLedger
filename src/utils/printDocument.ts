@@ -5,6 +5,7 @@ export interface PrintOutcome {
   success: boolean;
   mode: 'native' | 'pdf-fallback' | 'pdf';
   filename?: string;
+  downloadUrl?: string;
   error?: string;
 }
 
@@ -680,6 +681,26 @@ export function buildPaginatedPreview(
   };
 }
 
+function triggerBlobDownload(blob: Blob, filename: string): string {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.rel = 'noopener';
+  anchor.style.display = 'none';
+  document.body.appendChild(anchor);
+  anchor.click();
+  window.setTimeout(() => {
+    if (anchor.parentNode) {
+      anchor.parentNode.removeChild(anchor);
+    }
+  }, 1000);
+  window.setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 90_000);
+  return url;
+}
+
 /**
  * Compiles and downloads an A4 PDF directly from an already-captured canvas.
  */
@@ -704,12 +725,14 @@ export function saveCapturedCanvasToPdf(
     });
 
     const safeName = `${sanitizeFilename(filenameBase || 'PhilLedger_GAM_Document')}.pdf`;
-    pdf.save(safeName);
+    const pdfBlob = pdf.output('blob');
+    const downloadUrl = triggerBlobDownload(pdfBlob, safeName);
 
     return {
       success: true,
       mode: 'pdf',
-      filename: safeName
+      filename: safeName,
+      downloadUrl
     };
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'PDF generation failed.';
@@ -939,47 +962,90 @@ export async function printGamDocument(
       document.title = sanitizeFilename(filenameBase);
     }
 
-    await new Promise<void>((resolve) => {
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
-    });
-
     let beforePrintFired = false;
+    let safetyTimerId: number | null = null;
+    let focusArmTimerId: number | null = null;
+
     const onBeforePrint = () => {
       beforePrintFired = true;
     };
     const onAfterPrint = () => {
+      teardownAndCleanup();
+    };
+    const onWindowFocus = () => {
+      teardownAndCleanup();
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        teardownAndCleanup();
+      }
+    };
+
+    const teardownAndCleanup = () => {
+      window.removeEventListener('beforeprint', onBeforePrint);
+      window.removeEventListener('afterprint', onAfterPrint);
+      window.removeEventListener('focus', onWindowFocus);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (safetyTimerId !== null) {
+        window.clearTimeout(safetyTimerId);
+        safetyTimerId = null;
+      }
+      if (focusArmTimerId !== null) {
+        window.clearTimeout(focusArmTimerId);
+        focusArmTimerId = null;
+      }
       cleanup();
     };
 
     window.addEventListener('beforeprint', onBeforePrint, { once: true });
     window.addEventListener('afterprint', onAfterPrint, { once: true });
 
+    const isEmbeddedIframe = (() => {
+      try {
+        return window.self !== window.top;
+      } catch {
+        return true;
+      }
+    })();
+
+    // Trigger window.print() synchronously inside the user gesture to preserve Transient User Activation
     const start = performance.now();
     window.print();
     const elapsed = performance.now() - start;
 
-    window.removeEventListener('beforeprint', onBeforePrint);
-
-    // If sandboxed iframe silently ignored window.print(), beforeprint will not fire
-    if (!beforePrintFired && elapsed < 120) {
-      window.removeEventListener('afterprint', onAfterPrint);
-      cleanup();
-      const pdfOutcome = await downloadGamDocumentPdf(filenameBase, orientationPreference);
-      if (!pdfOutcome.success) {
-        return pdfOutcome;
+    // Only inside an embedded iframe where sandbox rules may silently suppress window.print(),
+    // wait briefly for an async beforeprint event before falling back to A4 PDF download.
+    if (isEmbeddedIframe && !beforePrintFired && elapsed < 120) {
+      await new Promise<void>((resolve) => {
+        window.setTimeout(resolve, 140);
+      });
+      if (!beforePrintFired) {
+        teardownAndCleanup();
+        const pdfOutcome = await downloadGamDocumentPdf(filenameBase, orientationPreference);
+        if (!pdfOutcome.success) {
+          return pdfOutcome;
+        }
+        return {
+          success: true,
+          mode: 'pdf-fallback',
+          filename: pdfOutcome.filename,
+          downloadUrl: pdfOutcome.downloadUrl
+        };
       }
-      return {
-        success: true,
-        mode: 'pdf-fallback',
-        filename: pdfOutcome.filename
-      };
     }
 
-    // Ensure cleanup runs even if a browser omits afterprint
-    window.setTimeout(() => {
-      window.removeEventListener('afterprint', onAfterPrint);
-      cleanup();
-    }, 500);
+    // Arm focus/visibility recovery slightly after print returns so browsers that omit afterprint
+    // restore the form once the print dialog closes, with a 45s safety fallback.
+    focusArmTimerId = window.setTimeout(() => {
+      if (!cleanedUp) {
+        window.addEventListener('focus', onWindowFocus, { once: true });
+        document.addEventListener('visibilitychange', onVisibilityChange);
+      }
+    }, 450);
+
+    safetyTimerId = window.setTimeout(() => {
+      teardownAndCleanup();
+    }, 45_000);
 
     return {
       success: true,
@@ -994,7 +1060,8 @@ export async function printGamDocument(
     return {
       success: true,
       mode: 'pdf-fallback',
-      filename: pdfOutcome.filename
+      filename: pdfOutcome.filename,
+      downloadUrl: pdfOutcome.downloadUrl
     };
   }
 }

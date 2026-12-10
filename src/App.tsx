@@ -143,6 +143,9 @@ type ToastTone = 'success' | 'warning' | 'error';
 interface ToastState {
   message: string;
   tone: ToastTone;
+  actionLabel?: string;
+  actionHref?: string;
+  actionDownload?: string;
 }
 
 const DEFAULT_ENTITY = 'Agusan del Sur State University';
@@ -202,7 +205,7 @@ export default function App() {
   const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const handlePointerDown = (e: MouseEvent) => {
+    const handlePointerDown = (e: PointerEvent) => {
       if (printMenuRef.current && !printMenuRef.current.contains(e.target as Node)) {
         setIsPrintMenuOpen(false);
       }
@@ -212,10 +215,10 @@ export default function App() {
         setIsPrintMenuOpen(false);
       }
     };
-    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('pointerdown', handlePointerDown);
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
@@ -297,15 +300,28 @@ export default function App() {
   const [dbRcis, setDbRcis] = useState<ReportOfChecksIssued[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>([]);
 
-  const showNotification = (message: string, tone: ToastTone = 'success') => {
+  const showNotification = (
+    message: string,
+    tone: ToastTone = 'success',
+    action?: { label: string; href: string; download?: string }
+  ) => {
     if (toastTimerRef.current) {
       window.clearTimeout(toastTimerRef.current);
     }
-    setToast({ message, tone });
-    toastTimerRef.current = window.setTimeout(() => {
-      setToast(null);
-      toastTimerRef.current = null;
-    }, 4500);
+    setToast({
+      message,
+      tone,
+      actionLabel: action?.label,
+      actionHref: action?.href,
+      actionDownload: action?.download
+    });
+    toastTimerRef.current = window.setTimeout(
+      () => {
+        setToast(null);
+        toastTimerRef.current = null;
+      },
+      action ? 10_000 : 4500
+    );
   };
 
   useEffect(() => {
@@ -1577,8 +1593,11 @@ export default function App() {
         showNotification(outcome.error || 'Unable to prepare document for printing.', 'error');
       } else if (outcome.mode === 'pdf-fallback') {
         showNotification(
-          `Downloaded print-ready A4 PDF (${outcome.filename}) — embedded preview blocks native print dialog.`,
-          'success'
+          `Print-ready A4 PDF (${outcome.filename}) — embedded preview blocks native print dialog.`,
+          'success',
+          outcome.downloadUrl
+            ? { label: 'Save PDF', href: outcome.downloadUrl, download: outcome.filename }
+            : undefined
         );
       }
     } finally {
@@ -1593,7 +1612,13 @@ export default function App() {
     try {
       const outcome = await downloadGamDocumentPdf(getPdfFilenameBase());
       if (outcome.success) {
-        showNotification(`Saved A4 PDF: ${outcome.filename}`, 'success');
+        showNotification(
+          `A4 PDF ready: ${outcome.filename}`,
+          'success',
+          outcome.downloadUrl
+            ? { label: 'Save PDF', href: outcome.downloadUrl, download: outcome.filename }
+            : undefined
+        );
       } else {
         showNotification(outcome.error || 'Could not generate A4 PDF.', 'error');
       }
@@ -1610,9 +1635,6 @@ export default function App() {
 
   const handlePrintFromPreview = async (orientation: 'portrait' | 'landscape') => {
     setIsPrintPreviewOpen(false);
-    await new Promise<void>((resolve) => {
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
-    });
     await handlePrintDocument(orientation);
   };
 
@@ -1626,7 +1648,13 @@ export default function App() {
       const outcome = saveCapturedCanvasToPdf(canvas, orientation, getPdfFilenameBase());
       if (outcome.success) {
         setIsPrintPreviewOpen(false);
-        showNotification(`Saved A4 PDF: ${outcome.filename}`, 'success');
+        showNotification(
+          `Saved A4 PDF: ${outcome.filename}`,
+          'success',
+          outcome.downloadUrl
+            ? { label: 'Save Again', href: outcome.downloadUrl, download: outcome.filename }
+            : undefined
+        );
       } else {
         showNotification(outcome.error || 'Could not generate A4 PDF.', 'error');
       }
@@ -2497,40 +2525,43 @@ export default function App() {
                 {isPrintMenuOpen && (
                   <div
                     role="menu"
-                    className="absolute right-0 top-full mt-1.5 w-52 max-w-[calc(100vw-1rem)] bg-white/95 backdrop-blur-xl border border-white/90 ring-1 ring-sky-900/10 rounded-xl shadow-xl py-1.5 z-40 text-xs text-[#0F172A]"
+                    className="pointer-events-auto absolute right-0 top-full mt-1.5 w-56 max-w-[calc(100vw-1rem)] bg-white/95 backdrop-blur-xl border border-white/90 ring-1 ring-sky-900/10 rounded-xl shadow-xl py-1.5 z-50 text-xs text-[#0F172A]"
                   >
                     <button
                       type="button"
                       role="menuitem"
-                      onClick={handleOpenPrintPreview}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-sky-50/75 transition cursor-pointer font-medium"
+                      disabled={isPrinting}
+                      onClick={() => handleOpenPrintPreview()}
+                      className="w-full min-h-[40px] flex items-center gap-2.5 px-3 py-2 text-left hover:bg-sky-50/75 active:bg-sky-100/80 transition cursor-pointer font-medium disabled:opacity-50"
                     >
-                      <Eye className="w-3.5 h-3.5 text-sky-700" />
+                      <Eye className="w-3.5 h-3.5 text-sky-700 shrink-0" />
                       <span>Print &amp; PDF Preview</span>
                     </button>
                     <div className="my-1 border-t border-slate-200/70" />
                     <button
                       type="button"
                       role="menuitem"
+                      disabled={isPrinting}
                       onClick={() => {
                         setIsPrintMenuOpen(false);
-                        handlePrintDocument();
+                        void handlePrintDocument();
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-sky-50/75 transition cursor-pointer"
+                      className="w-full min-h-[40px] flex items-center gap-2.5 px-3 py-2 text-left hover:bg-sky-50/75 active:bg-sky-100/80 transition cursor-pointer disabled:opacity-50"
                     >
-                      <Printer className="w-3.5 h-3.5 text-teal-600" />
+                      <Printer className="w-3.5 h-3.5 text-teal-600 shrink-0" />
                       <span>Print Directly (A4)</span>
                     </button>
                     <button
                       type="button"
                       role="menuitem"
+                      disabled={isPrinting}
                       onClick={() => {
                         setIsPrintMenuOpen(false);
-                        handleDownloadPdf();
+                        void handleDownloadPdf();
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-sky-50/75 transition cursor-pointer"
+                      className="w-full min-h-[40px] flex items-center gap-2.5 px-3 py-2 text-left hover:bg-sky-50/75 active:bg-sky-100/80 transition cursor-pointer disabled:opacity-50"
                     >
-                      <FileDown className="w-3.5 h-3.5 text-teal-600" />
+                      <FileDown className="w-3.5 h-3.5 text-teal-600 shrink-0" />
                       <span>Download PDF Directly</span>
                     </button>
                   </div>
@@ -2600,7 +2631,7 @@ export default function App() {
           {/* Notification Toast (visible on both Dashboard and Form Workspace) */}
           {toast && (
             <div
-              className={`no-print fixed top-16 left-3 right-3 sm:left-auto sm:right-6 z-[60] sm:max-w-md px-4 py-2.5 rounded-xl shadow-lg border flex items-center gap-2.5 text-xs ${
+              className={`no-print fixed top-16 left-3 right-3 sm:left-auto sm:right-6 z-[60] sm:max-w-md px-4 py-2.5 rounded-xl shadow-lg border flex items-center justify-between gap-2.5 text-xs ${
                 toast.tone === 'success'
                   ? 'bg-[#0F172A] text-white border-slate-800'
                   : toast.tone === 'warning'
@@ -2609,16 +2640,28 @@ export default function App() {
               }`}
               role="status"
             >
-              {toast.tone === 'success' && (
-                <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="flex items-center gap-2.5 min-w-0">
+                {toast.tone === 'success' && (
+                  <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                )}
+                {toast.tone === 'warning' && (
+                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                )}
+                {toast.tone === 'error' && (
+                  <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+                )}
+                <span className="leading-snug">{toast.message}</span>
+              </div>
+              {toast.actionHref && toast.actionLabel && (
+                <a
+                  href={toast.actionHref}
+                  download={toast.actionDownload}
+                  className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold transition whitespace-nowrap"
+                >
+                  <FileDown className="w-3.5 h-3.5" />
+                  <span>{toast.actionLabel}</span>
+                </a>
               )}
-              {toast.tone === 'warning' && (
-                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
-              )}
-              {toast.tone === 'error' && (
-                <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
-              )}
-              <span className="leading-snug">{toast.message}</span>
             </div>
           )}
 
