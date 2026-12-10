@@ -2330,14 +2330,14 @@ export default function App() {
       />
 
       {/* Top Navigation & Workspace Bar (See-Through Frosted Aero Glass Sheen) */}
-      <header className="no-print bg-white/45 backdrop-blur-md text-[#0F172A] border-b border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_8px_24px_-6px_rgba(14,116,144,0.12)] sticky top-0 z-40 h-14 px-4 sm:px-6 lg:px-8">
+      <header className="no-print bg-white/45 backdrop-blur-md text-[#0F172A] border-b border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_8px_24px_-6px_rgba(14,116,144,0.12)] sticky top-0 z-40 h-14 px-2.5 sm:px-6 lg:px-8">
         {currentView === 'dashboard' ? (
-          <div className="max-w-6xl mx-auto h-full flex items-center justify-between gap-6">
+          <div className="max-w-6xl mx-auto h-full flex items-center justify-between gap-2 sm:gap-6">
             {/* Left: Brand Wordmark */}
             <button
               type="button"
               onClick={() => setCurrentView('dashboard')}
-              className="flex items-center gap-2 font-bold text-base tracking-tight text-[#0F172A] hover:text-teal-900 transition whitespace-nowrap shrink-0 cursor-pointer"
+              className="flex items-center gap-2 font-bold text-sm sm:text-base tracking-tight text-[#0F172A] hover:text-teal-900 transition whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span
                 className="relative overflow-hidden w-2.5 h-5 rounded-full bg-gradient-to-b from-emerald-400 via-teal-500 to-cyan-600 inline-block shadow-sm shadow-teal-600/30 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/30"
@@ -2375,7 +2375,7 @@ export default function App() {
             </nav>
 
             {/* Right: Signed-In User, Log Out & Glossy Primary CTA */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <div
                 className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/60 border border-white/85 text-xs font-medium text-[#0F172A] max-w-[180px] shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
                 title={`${currentUser.full_name} (${currentUser.email})`}
@@ -2387,7 +2387,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/70 hover:bg-rose-50 text-[#0F172A] hover:text-rose-800 border border-white/85 hover:border-rose-200 transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
+                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold bg-white/70 hover:bg-rose-50 text-[#0F172A] hover:text-rose-800 border border-white/85 hover:border-rose-200 transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
                 title={`Log out ${currentUser.email}`}
                 aria-label="Log Out"
               >
@@ -2398,15 +2398,20 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleSelectAppendix(activeAppendix)}
-                className="relative overflow-hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:via-teal-400 hover:to-cyan-500 text-white border border-teal-400/80 transition cursor-pointer whitespace-nowrap shrink-0 shadow-md shadow-teal-600/25 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none"
+                className="relative overflow-hidden inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 min-h-[36px] rounded-full text-xs font-semibold bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:via-teal-400 hover:to-cyan-500 text-white border border-teal-400/80 transition cursor-pointer whitespace-nowrap shrink-0 shadow-md shadow-teal-600/25 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none"
               >
-                <span className="relative z-10">Open {currentAppMeta.code}</span>
+                <span className="relative z-10 sm:hidden">
+                  Open {currentAppMeta.code.replace('Appendix ', 'App ')}
+                </span>
+                <span className="relative z-10 hidden sm:inline">
+                  Open {currentAppMeta.code}
+                </span>
               </button>
             </div>
           </div>
         ) : (
           /* Form Workspace Single-Row Toolbar: Left (Back), Center (Title + Appendix Badge), Right (Print / Lock / Switch Form) */
-          <div className="max-w-6xl mx-auto h-full flex items-center justify-between gap-3">
+          <div className="max-w-6xl mx-auto h-full flex items-center justify-between gap-1.5 sm:gap-3">
             {/* Left: Back to Dashboard */}
             <button
               type="button"
@@ -2415,7 +2420,7 @@ export default function App() {
                 setIsPrintPreviewOpen(false);
                 setCurrentView('dashboard');
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/75 hover:bg-white/95 text-[#0F172A] border border-white/80 hover:border-teal-400 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95)]"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] bg-white/75 hover:bg-white/95 text-[#0F172A] border border-white/80 hover:border-teal-400 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95)]"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-teal-700" />
               <span className="hidden sm:inline">Back to Dashboard</span>
@@ -2424,8 +2429,9 @@ export default function App() {
 
             {/* Center: Document Title & Appendix Badge */}
             <div className="flex items-center justify-center gap-2 min-w-0">
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50/90 border border-emerald-200/90 font-mono text-[11px] font-semibold text-teal-800 whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                {currentAppMeta.code}
+              <span className="px-2 sm:px-2.5 py-0.5 rounded-full bg-emerald-50/90 border border-emerald-200/90 font-mono text-[11px] font-semibold text-teal-800 whitespace-nowrap truncate shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+                <span className="sm:hidden">{currentAppMeta.code.replace('Appendix ', 'App ')}</span>
+                <span className="hidden sm:inline">{currentAppMeta.code}</span>
               </span>
               <span className="hidden md:inline font-semibold text-sm tracking-tight text-[#0F172A] truncate">
                 {currentAppMeta.name}
@@ -2433,13 +2439,13 @@ export default function App() {
             </div>
 
             {/* Right: Print / Lock / Switch Form */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {/* Save & Lock or Locked Status */}
               {activeMeta.isLocked ? (
                 <button
                   type="button"
                   disabled
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50/90 text-teal-800 border border-emerald-200 cursor-not-allowed whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-semibold bg-emerald-50/90 text-teal-800 border border-emerald-200 cursor-not-allowed whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
                   title="Committed records are permanently immutable (WORM)."
                 >
                   <Lock className="w-3.5 h-3.5" />
@@ -2450,7 +2456,7 @@ export default function App() {
                   type="button"
                   onClick={handleRequestCommit}
                   disabled={isSaving}
-                  className="relative overflow-hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:via-teal-400 hover:to-cyan-500 text-white border border-teal-400/80 disabled:opacity-50 whitespace-nowrap shrink-0 shadow-md shadow-teal-600/25 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none"
+                  className="relative overflow-hidden inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 min-h-[36px] rounded-xl text-xs font-semibold transition cursor-pointer bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:via-teal-400 hover:to-cyan-500 text-white border border-teal-400/80 disabled:opacity-50 whitespace-nowrap shrink-0 shadow-md shadow-teal-600/25 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none"
                   title="Commit this record permanently (immutable once inserted)"
                 >
                   <Lock className="w-3.5 h-3.5 relative z-10" />
@@ -2465,7 +2471,7 @@ export default function App() {
                   type="button"
                   onClick={handleOpenPrintPreview}
                   disabled={isPrinting}
-                  className="relative overflow-hidden inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-b from-sky-400 via-sky-500 to-cyan-600 hover:from-sky-300 hover:to-cyan-500 text-white rounded-l-xl text-xs font-semibold transition cursor-pointer disabled:opacity-70 whitespace-nowrap after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none"
+                  className="relative overflow-hidden inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] bg-gradient-to-b from-sky-400 via-sky-500 to-cyan-600 hover:from-sky-300 hover:to-cyan-500 text-white rounded-l-xl text-xs font-semibold transition cursor-pointer disabled:opacity-70 whitespace-nowrap after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none"
                   title="Preview A4 layout before printing or downloading PDF"
                 >
                   {isPrinting ? (
@@ -2480,7 +2486,7 @@ export default function App() {
                   type="button"
                   disabled={isPrinting}
                   onClick={() => setIsPrintMenuOpen((v) => !v)}
-                  className="relative overflow-hidden inline-flex items-center px-1.5 py-1.5 bg-gradient-to-b from-sky-500 to-cyan-700 hover:from-sky-400 hover:to-cyan-600 text-white border-l border-white/25 rounded-r-xl transition cursor-pointer disabled:opacity-70 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/20 after:pointer-events-none"
+                  className="relative overflow-hidden inline-flex items-center px-1.5 py-1.5 min-h-[36px] bg-gradient-to-b from-sky-500 to-cyan-700 hover:from-sky-400 hover:to-cyan-600 text-white border-l border-white/25 rounded-r-xl transition cursor-pointer disabled:opacity-70 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/20 after:pointer-events-none"
                   aria-label="More print and PDF options"
                   aria-expanded={isPrintMenuOpen}
                   aria-haspopup="menu"
@@ -2491,7 +2497,7 @@ export default function App() {
                 {isPrintMenuOpen && (
                   <div
                     role="menu"
-                    className="absolute right-0 top-full mt-1.5 w-52 bg-white/90 backdrop-blur-xl border border-white/90 ring-1 ring-sky-900/10 rounded-xl shadow-xl py-1.5 z-40 text-xs text-[#0F172A]"
+                    className="absolute right-0 top-full mt-1.5 w-52 max-w-[calc(100vw-1rem)] bg-white/95 backdrop-blur-xl border border-white/90 ring-1 ring-sky-900/10 rounded-xl shadow-xl py-1.5 z-40 text-xs text-[#0F172A]"
                   >
                     <button
                       type="button"
@@ -2538,7 +2544,7 @@ export default function App() {
                   setIsPrintMenuOpen(false);
                   setIsMobileMenuOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white/75 hover:bg-white/95 text-[#0F172A] border border-white/80 hover:border-teal-400 transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95)]"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-medium bg-white/75 hover:bg-white/95 text-[#0F172A] border border-white/80 hover:border-teal-400 transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95)]"
                 aria-label="Switch Form"
                 title="Open form switcher on the right"
               >
@@ -2552,36 +2558,41 @@ export default function App() {
 
       {/* Mobile-only compact utility row on Dashboard */}
       {currentView === 'dashboard' && (
-        <div className="no-print md:hidden border-b border-white/75 bg-white/[0.42] backdrop-blur-md px-4 py-2 flex items-center gap-4 overflow-x-auto text-xs font-semibold text-[#334155]">
-          <button
-            type="button"
-            onClick={() => setIsWorkflowModalOpen(true)}
-            className="whitespace-nowrap shrink-0 hover:text-[#0F172A] cursor-pointer"
-          >
-            7-Stage Workflow
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setIsAuditLogModalOpen(true);
-              refreshAuditLogs();
-            }}
-            className="whitespace-nowrap shrink-0 hover:text-[#0F172A] cursor-pointer tabular-nums"
-          >
-            Audit Logs ({auditLogs.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsSupabaseModalOpen(true)}
-            className="whitespace-nowrap shrink-0 hover:text-[#0F172A] cursor-pointer"
-          >
-            {isLiveSupabase ? 'Supabase Live' : 'Connect Supabase'}
-          </button>
+        <div className="no-print md:hidden border-b border-white/75 bg-white/[0.42] backdrop-blur-md px-3 py-2 flex items-center justify-between gap-3 overflow-x-auto text-xs font-semibold text-[#334155]">
+          <div className="flex items-center gap-4 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsWorkflowModalOpen(true)}
+              className="whitespace-nowrap shrink-0 hover:text-[#0F172A] cursor-pointer py-1"
+            >
+              7-Stage Workflow
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsAuditLogModalOpen(true);
+                refreshAuditLogs();
+              }}
+              className="whitespace-nowrap shrink-0 hover:text-[#0F172A] cursor-pointer tabular-nums py-1"
+            >
+              Audit Logs ({auditLogs.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsSupabaseModalOpen(true)}
+              className="whitespace-nowrap shrink-0 hover:text-[#0F172A] cursor-pointer py-1"
+            >
+              {isLiveSupabase ? 'Supabase Live' : 'Connect Supabase'}
+            </button>
+          </div>
+          <span className="text-[11px] font-medium text-teal-900 truncate max-w-[140px] shrink-0">
+            {currentUser.full_name}
+          </span>
         </div>
       )}
 
       {/* Main Form Working Canvas or Dashboard */}
-      <main className="relative flex-1 py-5 px-3 sm:px-6 lg:px-8 overflow-x-clip">
+      <main className="relative flex-1 py-3 sm:py-5 px-2.5 sm:px-6 lg:px-8 overflow-x-clip">
         {/* Scrollable Page-Bound Refractive Frutiger Aero Glass Bubbles (Screen Only) */}
         <AeroBubbles isDashboard={currentView === 'dashboard'} />
 
@@ -2589,7 +2600,7 @@ export default function App() {
           {/* Notification Toast (visible on both Dashboard and Form Workspace) */}
           {toast && (
             <div
-              className={`no-print fixed top-16 right-4 sm:right-6 z-[60] max-w-md px-4 py-2.5 rounded-xl shadow-lg border flex items-center gap-2.5 text-xs ${
+              className={`no-print fixed top-16 left-3 right-3 sm:left-auto sm:right-6 z-[60] sm:max-w-md px-4 py-2.5 rounded-xl shadow-lg border flex items-center gap-2.5 text-xs ${
                 toast.tone === 'success'
                   ? 'bg-[#0F172A] text-white border-slate-800'
                   : toast.tone === 'warning'

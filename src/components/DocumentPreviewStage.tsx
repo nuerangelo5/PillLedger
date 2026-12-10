@@ -72,7 +72,7 @@ export const DocumentPreviewStage: React.FC<Props> = ({
   const rawScale =
     zoomSetting === 'auto'
       ? viewportWidth > 0 && viewportWidth < designWidth
-        ? Math.max(0.35, viewportWidth / designWidth)
+        ? Math.max(0.28, viewportWidth / designWidth)
         : 1
       : zoomSetting / 100;
 
@@ -86,7 +86,11 @@ export const DocumentPreviewStage: React.FC<Props> = ({
     onEffectiveScaleChange?.(effectivePercent);
   }, [effectivePercent, onEffectiveScaleChange]);
 
-  const scaledWidth = Math.floor(designWidth * effectiveScale);
+  const rawScaledWidth = Math.floor(designWidth * effectiveScale);
+  const scaledWidth =
+    zoomSetting === 'auto' && viewportWidth > 0
+      ? Math.min(viewportWidth, rawScaledWidth)
+      : rawScaledWidth;
   const scaledHeight = naturalHeight > 0 ? Math.ceil(naturalHeight * effectiveScale) : undefined;
 
   return (

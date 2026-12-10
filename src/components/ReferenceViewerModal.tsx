@@ -81,7 +81,7 @@ export const ReferenceViewerModal: React.FC<Props> = ({ isOpen, onClose, activeA
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-4 no-print"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-2.5 sm:p-4 no-print"
       role="dialog"
       aria-modal="true"
       aria-label={currentRef.title}
@@ -89,30 +89,34 @@ export const ReferenceViewerModal: React.FC<Props> = ({ isOpen, onClose, activeA
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-[#FAF8F5] rounded-xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col border border-[#E2DDD5] overflow-hidden">
+      <div className="bg-[#FAF8F5] rounded-xl shadow-2xl w-full max-w-4xl max-h-[94dvh] sm:max-h-[92vh] flex flex-col border border-[#E2DDD5] overflow-hidden">
         {/* Header */}
-        <div className="p-4 border-b border-[#363330] flex items-center justify-between bg-[#211F1D] text-[#F5F2EC]">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-[#3D3A37] text-[#C85A32] rounded-lg">
+        <div className="p-3.5 sm:p-4 border-b border-[#363330] flex items-center justify-between gap-2.5 bg-[#211F1D] text-[#F5F2EC] shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="p-2 bg-[#3D3A37] text-[#C85A32] rounded-lg shrink-0">
               <ImageIcon className="w-5 h-5" />
             </div>
-            <div>
-              <h2 className="text-sm font-bold text-[#F9F7F2]">{currentRef.title}</h2>
-              <p className="text-xs text-[#A89F95]">Official Government Accounting Manual (GAM) Sheet Reference</p>
+            <div className="min-w-0">
+              <h2 className="text-sm font-bold text-[#F9F7F2] truncate">{currentRef.title}</h2>
+              <p className="text-[11px] sm:text-xs text-[#A89F95] truncate">
+                Official Government Accounting Manual (GAM) Sheet Reference
+              </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 text-[#A89F95] hover:text-white rounded-lg hover:bg-[#383532] transition cursor-pointer"
+            className="p-1.5 text-[#A89F95] hover:text-white rounded-lg hover:bg-[#383532] transition cursor-pointer shrink-0"
+            aria-label="Close reference viewer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto p-4 bg-[#F4F0EA] flex flex-col items-center justify-center">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-4 bg-[#F4F0EA] flex flex-col items-center justify-center">
           {currentRef.imagePath ? (
-            <div className="bg-white p-2 rounded-lg shadow-xs border border-[#DDD7CD] max-h-[70vh] overflow-auto">
+            <div className="bg-white p-1.5 sm:p-2 rounded-lg shadow-xs border border-[#DDD7CD] max-h-[65dvh] sm:max-h-[70vh] overflow-auto w-full">
               <img
                 src={currentRef.imagePath}
                 alt={currentRef.title}
@@ -120,25 +124,27 @@ export const ReferenceViewerModal: React.FC<Props> = ({ isOpen, onClose, activeA
               />
             </div>
           ) : currentRef.pdfPath ? (
-            <div className="bg-white p-2 rounded-lg shadow-xs border border-[#DDD7CD] w-full h-[68vh] flex flex-col gap-2">
+            <div className="bg-white p-2 rounded-lg shadow-xs border border-[#DDD7CD] w-full h-[55dvh] sm:h-[68vh] flex flex-col gap-2">
               <iframe
                 src={currentRef.pdfPath}
                 title={currentRef.title}
                 className="w-full flex-1 rounded border border-[#E5DFD5]"
               />
-              <div className="flex items-center justify-between px-2 py-1 text-[11px] text-[#5C5650]">
-                <span>Source PDF: for_DV (Report No. 2026-06-06 · 18 Check Transactions)</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1 sm:px-2 py-1 text-[11px] text-[#5C5650]">
+                <span className="min-w-0">
+                  Source PDF: for_DV (Report No. 2026-06-06 · 18 Check Transactions)
+                </span>
                 <a
                   href={currentRef.pdfPath}
                   download="for_DV_RCI_2026-06-06.pdf"
-                  className="font-semibold text-[#0F6B4E] hover:underline"
+                  className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#0F6B4E] text-white font-semibold hover:bg-[#0B533C] transition shrink-0"
                 >
                   Download Reference PDF
                 </a>
               </div>
             </div>
           ) : (
-            <div className="bg-white p-8 rounded-lg shadow-xs border border-[#DDD7CD] text-center max-w-lg space-y-2">
+            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-xs border border-[#DDD7CD] text-center max-w-lg space-y-2">
               <ImageIcon className="w-8 h-8 text-[#A89F95] mx-auto" />
               <p className="text-sm font-bold text-[#2C2A29]">{currentRef.title}</p>
               <p className="text-xs text-[#5C5650]">
@@ -152,11 +158,14 @@ export const ReferenceViewerModal: React.FC<Props> = ({ isOpen, onClose, activeA
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-[#FAF8F5] border-t border-[#E5DFD5] flex items-center justify-between text-xs text-[#6E675F]">
-          <span>Compare the PhilLedger digitized form against the official COA GAM layout.</span>
+        <div className="p-3 sm:px-4 bg-[#FAF8F5] border-t border-[#E5DFD5] flex flex-wrap items-center justify-between gap-2.5 text-xs text-[#6E675F] shrink-0">
+          <span className="min-w-0">
+            Compare the PhilLedger digitized form against the official COA GAM layout.
+          </span>
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-1.5 bg-[#2C2A29] hover:bg-[#1C1B1A] text-white rounded-lg text-xs font-semibold cursor-pointer"
+            className="px-4 py-1.5 min-h-[34px] bg-[#2C2A29] hover:bg-[#1C1B1A] text-white rounded-lg text-xs font-semibold cursor-pointer shrink-0 ml-auto"
           >
             Close Inspector
           </button>

@@ -183,15 +183,15 @@ export const CommittedVolumeChart: React.FC<Props> = ({ prs, pos, dvs, jevs }) =
 
   return (
     <section
-      className="no-print bg-white/[0.42] backdrop-blur-md border border-white/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_8px_24px_-6px_rgba(14,116,144,0.12)] rounded-2xl p-5 sm:p-6 space-y-4 text-[#0F172A]"
+      className="no-print bg-white/[0.42] backdrop-blur-md border border-white/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_8px_24px_-6px_rgba(14,116,144,0.12)] rounded-2xl p-4 sm:p-6 space-y-3.5 sm:space-y-4 text-[#0F172A]"
       aria-label="Monthly committed document volume"
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-2.5 sm:gap-3">
           <div className="relative overflow-hidden p-2 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 text-white shadow-sm shadow-teal-600/20 shrink-0 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none">
             <BarChart3 className="w-4 h-4 relative z-10" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h2 className="text-sm sm:text-base font-bold tracking-tight text-[#0F172A]">
               Monthly Committed Document Volume
             </h2>
@@ -204,7 +204,7 @@ export const CommittedVolumeChart: React.FC<Props> = ({ prs, pos, dvs, jevs }) =
         </div>
 
         {/* Series Legend & Totals */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
           {seriesMeta.map((s) => (
             <span
               key={s.key}
@@ -221,12 +221,12 @@ export const CommittedVolumeChart: React.FC<Props> = ({ prs, pos, dvs, jevs }) =
         </div>
       </div>
 
-      <div className="w-full h-56 sm:h-64 pt-1 tabular-nums">
+      <div className="w-full h-52 sm:h-64 pt-1 tabular-nums">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={chartData}
-            margin={{ top: 8, right: 12, left: -18, bottom: 2 }}
-            barCategoryGap="22%"
+            margin={{ top: 8, right: 8, left: -20, bottom: 2 }}
+            barCategoryGap="20%"
           >
             <CartesianGrid
               strokeDasharray="3 3"
@@ -235,13 +235,16 @@ export const CommittedVolumeChart: React.FC<Props> = ({ prs, pos, dvs, jevs }) =
             />
             <XAxis
               dataKey="label"
-              tick={{ fill: '#334155', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+              interval="preserveStartEnd"
+              minTickGap={18}
+              tick={{ fill: '#334155', fontSize: 10, fontFamily: 'JetBrains Mono, monospace' }}
               axisLine={{ stroke: 'rgba(14, 116, 144, 0.18)' }}
               tickLine={false}
             />
             <YAxis
+              width={36}
               allowDecimals={false}
-              tick={{ fill: '#334155', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+              tick={{ fill: '#334155', fontSize: 10, fontFamily: 'JetBrains Mono, monospace' }}
               axisLine={false}
               tickLine={false}
             />

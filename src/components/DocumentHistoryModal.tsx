@@ -154,7 +154,7 @@ export const DocumentHistoryModal: React.FC<Props> = ({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-sky-950/35 backdrop-blur-xs p-3 sm:p-5"
+      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-sky-950/35 backdrop-blur-xs p-2.5 sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-labelledby="document-history-title"
@@ -162,9 +162,9 @@ export const DocumentHistoryModal: React.FC<Props> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white/85 backdrop-blur-xl border border-white/90 rounded-2xl shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_24px_56px_-12px_rgba(2,132,199,0.28)] w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden text-[#0F172A]">
+      <div className="bg-white/85 backdrop-blur-xl border border-white/90 rounded-2xl shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_24px_56px_-12px_rgba(2,132,199,0.28)] w-full max-w-4xl max-h-[94dvh] sm:max-h-[92vh] flex flex-col overflow-hidden text-[#0F172A]">
         {/* Header */}
-        <div className="bg-white/60 backdrop-blur-md px-5 py-3.5 border-b border-white/75 flex items-center justify-between gap-3 shrink-0">
+        <div className="bg-white/60 backdrop-blur-md px-4 sm:px-5 py-3 sm:py-3.5 border-b border-white/75 flex items-center justify-between gap-2.5 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative overflow-hidden w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 via-teal-500 to-emerald-500 text-white shadow-sm shadow-teal-600/25 flex items-center justify-center shrink-0 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none">
               <History className="w-4 h-4 relative z-10" />
@@ -194,13 +194,13 @@ export const DocumentHistoryModal: React.FC<Props> = ({
 
         {/* Active Draft Quick-Save & Print Banner */}
         {!activeIsLocked && (
-          <div className="px-5 py-3 bg-gradient-to-r from-amber-50/70 via-white/70 to-sky-50/70 border-b border-white/80 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="px-4 sm:px-5 py-2.5 sm:py-3 bg-gradient-to-r from-amber-50/70 via-white/70 to-sky-50/70 border-b border-white/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shrink-0">
             <div className="min-w-0 flex-1 space-y-0.5">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
                 <span className="font-semibold text-[#0F172A]">
                   Active Draft · {activeAppendixCode}
                 </span>
-                <span className="font-mono font-bold text-teal-800 tabular-nums">
+                <span className="font-mono font-bold text-teal-800 tabular-nums break-all">
                   {activeDocumentNo || 'Unassigned'}
                 </span>
                 <span className="text-[#334155]/60" aria-hidden="true">
@@ -231,26 +231,26 @@ export const DocumentHistoryModal: React.FC<Props> = ({
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
               <button
                 type="button"
                 onClick={onPrintCurrent}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/80 hover:bg-white text-[#0F172A] border border-white/90 ring-1 ring-sky-900/10 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] bg-white/80 hover:bg-white text-[#0F172A] border border-white/90 ring-1 ring-sky-900/10 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0"
                 title="Preview, print, or download this draft as A4 PDF even if incomplete"
               >
-                <Printer className="w-3.5 h-3.5 text-sky-700" />
+                <Printer className="w-3.5 h-3.5 text-sky-700 shrink-0" />
                 <span>Print Current</span>
               </button>
 
               <button
                 type="button"
                 onClick={onSaveCurrentDraft}
-                className="relative overflow-hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:via-teal-400 hover:to-cyan-500 text-white border border-teal-400/80 rounded-xl text-xs font-semibold shadow-sm shadow-teal-600/20 transition cursor-pointer whitespace-nowrap shrink-0 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none"
+                className="relative overflow-hidden inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[36px] bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:via-teal-400 hover:to-cyan-500 text-white border border-teal-400/80 rounded-xl text-xs font-semibold shadow-sm shadow-teal-600/20 transition cursor-pointer whitespace-nowrap shrink-0 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none"
                 title="Save this incomplete draft to History so you can finish or print it later"
               >
-                <Save className="w-3.5 h-3.5 relative z-10" />
-                <span className="relative z-10">
-                  {isAlreadySaved ? 'Update Saved Draft' : 'Save Draft to History'}
+                <Save className="w-3.5 h-3.5 relative z-10 shrink-0" />
+                <span className="relative z-10 truncate">
+                  {isAlreadySaved ? 'Update Draft' : 'Save Draft'}
                 </span>
               </button>
             </div>
@@ -258,34 +258,40 @@ export const DocumentHistoryModal: React.FC<Props> = ({
         )}
 
         {/* Tabs, Scope Filter & Search */}
-        <div className="px-5 py-2.5 bg-white/50 border-b border-white/75 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-0.5 p-0.5 bg-sky-950/5 border border-white/85 rounded-xl">
+        <div className="px-4 sm:px-5 py-2.5 bg-white/50 border-b border-white/75 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto min-w-0">
+            <div className="grid grid-cols-2 sm:inline-flex items-center gap-0.5 p-0.5 bg-sky-950/5 border border-white/85 rounded-xl w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setTab('drafts')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
+                className={`px-2.5 sm:px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap text-center tabular-nums ${
                   tab === 'drafts'
                     ? 'bg-white text-[#0F172A] shadow-2xs'
                     : 'text-[#334155] hover:text-[#0F172A]'
                 }`}
               >
-                Incomplete / Saved Drafts ({draftEntries.length})
+                <span className="sm:hidden">Drafts ({draftEntries.length})</span>
+                <span className="hidden sm:inline">
+                  Incomplete / Saved Drafts ({draftEntries.length})
+                </span>
               </button>
               <button
                 type="button"
                 onClick={() => setTab('committed')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
+                className={`px-2.5 sm:px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap text-center tabular-nums ${
                   tab === 'committed'
                     ? 'bg-white text-[#0F172A] shadow-2xs'
                     : 'text-[#334155] hover:text-[#0F172A]'
                 }`}
               >
-                Committed Records ({committedItems.length})
+                <span className="sm:hidden">Committed ({committedItems.length})</span>
+                <span className="hidden sm:inline">
+                  Committed Records ({committedItems.length})
+                </span>
               </button>
             </div>
 
-            <div className="inline-flex items-center gap-0.5 p-0.5 bg-sky-950/5 border border-white/85 rounded-lg text-[11px]">
+            <div className="inline-flex items-center gap-0.5 p-0.5 bg-sky-950/5 border border-white/85 rounded-lg text-[11px] self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setScope('all')}
@@ -314,13 +320,13 @@ export const DocumentHistoryModal: React.FC<Props> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter Ref No., Supplier, Field..."
-              className="w-full pl-8 pr-3 py-1.5 bg-white/75 border border-white/85 rounded-xl text-xs text-[#0F172A] placeholder:text-[#334155]/70 focus:outline-none focus:border-teal-400 focus:bg-white transition"
+              className="w-full pl-8 pr-3 py-1.5 min-h-[34px] bg-white/75 border border-white/85 rounded-xl text-xs text-[#0F172A] placeholder:text-[#334155]/70 focus:outline-none focus:border-teal-400 focus:bg-white transition"
             />
           </div>
         </div>
 
         {/* Scrollable History List */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-2.5 bg-white/35 scrollbar-thin">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-5 space-y-2.5 bg-white/35 scrollbar-thin">
           {tab === 'drafts' ? (
             filteredDrafts.length === 0 ? (
               <div className="py-10 px-4 text-center max-w-md mx-auto space-y-3">
@@ -508,15 +514,15 @@ export const DocumentHistoryModal: React.FC<Props> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 bg-white/65 backdrop-blur-md border-t border-white/75 flex items-center justify-between gap-3 text-[11px] text-[#334155] shrink-0">
-          <span>
+        <div className="px-4 sm:px-5 py-3 bg-white/65 backdrop-blur-md border-t border-white/75 flex flex-wrap items-center justify-between gap-2.5 text-[11px] text-[#334155] shrink-0">
+          <span className="min-w-0">
             Saved drafts remain editable and printable here until permanently locked into the
             ledger.
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 bg-white/80 hover:bg-white text-[#0F172A] border border-white/90 ring-1 ring-sky-900/10 rounded-xl text-xs font-semibold transition cursor-pointer shrink-0"
+            className="px-4 py-1.5 min-h-[34px] bg-white/80 hover:bg-white text-[#0F172A] border border-white/90 ring-1 ring-sky-900/10 rounded-xl text-xs font-semibold transition cursor-pointer shrink-0 ml-auto"
           >
             Close
           </button>

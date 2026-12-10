@@ -89,14 +89,14 @@ export const DocumentToolbar: React.FC<Props> = ({
   }, []);
 
   return (
-    <div className="no-print relative z-30 overflow-visible bg-white/[0.42] backdrop-blur-md border border-white/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_8px_24px_-6px_rgba(14,116,144,0.12)] rounded-2xl px-3.5 py-2 mb-4 flex flex-wrap items-center justify-between gap-3 text-[#0F172A]">
-      {/* Left: Committed Records Selector, Clear Draft vs. Locked Badge & Subtle Validation Cue */}
-      <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1 sm:flex-initial">
+    <div className="no-print relative z-30 overflow-visible bg-white/[0.42] backdrop-blur-md border border-white/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_8px_24px_-6px_rgba(14,116,144,0.12)] rounded-2xl px-2.5 sm:px-3.5 py-2 sm:py-2.5 mb-3 sm:mb-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3 text-[#0F172A]">
+      {/* Left: Committed Records Selector & Draft/Locked Status Badge */}
+      <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 min-w-0 w-full lg:w-auto">
         {existingRecords.length > 0 && onSelectRecord && (
-          <div className="flex items-center gap-1.5 bg-white/60 border border-white/80 px-2.5 py-1.5 rounded-xl text-xs min-w-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+          <div className="flex items-center gap-1.5 bg-white/60 border border-white/80 px-2.5 py-1.5 min-h-[36px] rounded-xl text-xs min-w-0 flex-1 sm:flex-initial shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
             <Database className="w-3.5 h-3.5 text-sky-800 shrink-0" />
             <select
-              className="bg-transparent text-[#0F172A] text-xs outline-none font-medium cursor-pointer max-w-[180px] sm:max-w-[240px] truncate tabular-nums"
+              className="bg-transparent text-[#0F172A] text-xs outline-none font-medium cursor-pointer w-full sm:w-auto sm:max-w-[240px] min-w-0 truncate tabular-nums"
               value={isLocked && selectedRecordId ? selectedRecordId : ''}
               onChange={(e) => {
                 if (e.target.value) onSelectRecord(e.target.value);
@@ -116,7 +116,7 @@ export const DocumentToolbar: React.FC<Props> = ({
         )}
 
         <span
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)] ${
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[30px] rounded-full border text-[11px] font-semibold whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)] ${
             isLocked
               ? 'bg-emerald-50/90 text-teal-900 border-emerald-300/85'
               : 'bg-amber-50/90 text-amber-900 border-amber-300/85'
@@ -132,15 +132,15 @@ export const DocumentToolbar: React.FC<Props> = ({
       </div>
 
       {/* Right: Non-Redundant Record & Workflow Actions */}
-      <div className="flex flex-wrap items-center gap-2 shrink-0 overflow-visible">
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full lg:w-auto lg:justify-end shrink-0 overflow-visible">
         {/* History (Save & Print Incomplete Drafts or Open Committed Records) */}
         <button
           type="button"
           onClick={onOpenHistory}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/60 hover:bg-white/80 text-[#0F172A] border border-white/80 hover:border-teal-400/80 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] tabular-nums"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] bg-white/60 hover:bg-white/80 text-[#0F172A] border border-white/80 hover:border-teal-400/80 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] tabular-nums"
           title="Save incomplete drafts, inspect remaining fields, or print from history"
         >
-          <History className="w-3.5 h-3.5 text-sky-700" />
+          <History className="w-3.5 h-3.5 text-sky-700 shrink-0" />
           <span>{draftHistoryCount > 0 ? `History (${draftHistoryCount})` : 'History'}</span>
         </button>
 
@@ -148,10 +148,10 @@ export const DocumentToolbar: React.FC<Props> = ({
         <button
           type="button"
           onClick={onNewRecord}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/60 hover:bg-white/80 text-[#0F172A] border border-white/80 hover:border-teal-400/80 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] bg-white/60 hover:bg-white/80 text-[#0F172A] border border-white/80 hover:border-teal-400/80 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
           title="Start a brand-new editable draft with a unique document number"
         >
-          <FilePlus2 className="w-3.5 h-3.5 text-teal-800" />
+          <FilePlus2 className="w-3.5 h-3.5 text-teal-800 shrink-0" />
           <span>New Record</span>
         </button>
 
@@ -160,20 +160,20 @@ export const DocumentToolbar: React.FC<Props> = ({
           <button
             type="button"
             onClick={onNextWorkflowStep}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50/75 hover:bg-emerald-100/85 text-teal-900 border border-emerald-200/85 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] bg-emerald-50/75 hover:bg-emerald-100/85 text-teal-900 border border-emerald-200/85 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
             title="Carry document items forward into a new editable draft in the next workflow stage"
           >
             <span>{nextWorkflowLabel}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </button>
         )}
 
-        {/* Secondary Utilities Popover */}
-        <div className="relative overflow-visible" ref={moreRef}>
+        {/* Secondary Utilities Popover (pinned right on narrow rows so menu opens safely inside viewport) */}
+        <div className="relative overflow-visible ml-auto sm:ml-0" ref={moreRef}>
           <button
             type="button"
             onClick={() => setIsMoreOpen((v) => !v)}
-            className={`inline-flex items-center gap-1 px-2.5 py-1.5 border rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] border rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] ${
               isMoreOpen
                 ? 'bg-white/85 border-teal-400 text-[#0F172A]'
                 : 'bg-white/60 hover:bg-white/80 border-white/80 text-[#0F172A]'
@@ -189,7 +189,7 @@ export const DocumentToolbar: React.FC<Props> = ({
           {isMoreOpen && (
             <div
               role="menu"
-              className="absolute right-0 top-full mt-2 w-56 max-w-[calc(100vw-2rem)] bg-white/95 backdrop-blur-md border border-slate-200 rounded-xl shadow-xl py-1.5 z-50 text-xs text-[#0F172A]"
+              className="absolute right-0 top-full mt-2 w-56 max-w-[calc(100vw-1.5rem)] bg-white/95 backdrop-blur-md border border-slate-200 rounded-xl shadow-xl py-1.5 z-50 text-xs text-[#0F172A]"
             >
               {onFetchFromDb && (
                 <button
@@ -200,10 +200,10 @@ export const DocumentToolbar: React.FC<Props> = ({
                     setIsMoreOpen(false);
                     onFetchFromDb();
                   }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-[#F8FAFC] transition cursor-pointer disabled:opacity-50"
+                  className="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[38px] text-left hover:bg-[#F8FAFC] transition cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw
-                    className={`w-3.5 h-3.5 text-[#64748B] ${
+                    className={`w-3.5 h-3.5 text-[#64748B] shrink-0 ${
                       isFetchingDb ? 'animate-spin text-[#065F46]' : ''
                     }`}
                   />
@@ -218,9 +218,9 @@ export const DocumentToolbar: React.FC<Props> = ({
                   setIsMoreOpen(false);
                   onOpenReference();
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-[#F8FAFC] transition cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[38px] text-left hover:bg-[#F8FAFC] transition cursor-pointer"
               >
-                <Eye className="w-3.5 h-3.5 text-[#64748B]" />
+                <Eye className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
                 <span>Original COA Sheet</span>
               </button>
 
@@ -232,9 +232,9 @@ export const DocumentToolbar: React.FC<Props> = ({
                     setIsMoreOpen(false);
                     onReset();
                   }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-[#F8FAFC] transition cursor-pointer"
+                  className="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[38px] text-left hover:bg-[#F8FAFC] transition cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-[#64748B]" />
+                  <RotateCcw className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
                   <span>Load Sample Data</span>
                 </button>
               )}
@@ -246,9 +246,9 @@ export const DocumentToolbar: React.FC<Props> = ({
                   setIsMoreOpen(false);
                   onExportJson();
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-[#F8FAFC] transition cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[38px] text-left hover:bg-[#F8FAFC] transition cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5 text-[#64748B]" />
+                <Download className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
                 <span>Export JSON Backup</span>
               </button>
 
@@ -268,7 +268,7 @@ export const DocumentToolbar: React.FC<Props> = ({
                           key={String(opt.value)}
                           type="button"
                           onClick={() => onZoomChange(opt.value)}
-                          className={`py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
+                          className={`py-1.5 rounded-md text-[11px] font-medium transition cursor-pointer ${
                             active
                               ? 'bg-[#0F172A] text-white'
                               : 'bg-[#F8FAFC] text-[#64748B] hover:bg-slate-200 hover:text-[#0F172A]'

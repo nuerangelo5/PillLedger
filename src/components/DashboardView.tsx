@@ -120,13 +120,13 @@ export const DashboardView: React.FC<Props> = ({
   });
 
   return (
-    <div className="max-w-6xl mx-auto py-2 sm:py-4 space-y-5 text-[#0F172A]">
+    <div className="max-w-6xl mx-auto py-1.5 sm:py-4 space-y-4 sm:space-y-5 text-[#0F172A]">
       {/* Translucent Frosted Glass Command Header */}
       <section
-        className={`${GLASS_PANEL} rounded-2xl px-5 py-4 sm:px-6 sm:py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4`}
+        className={`${GLASS_PANEL} rounded-2xl px-4 py-3.5 sm:px-6 sm:py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 sm:gap-4`}
       >
         <div className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]">
+          <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-[#0F172A]">
             Government Accounting &amp; Procurement Forms
           </h1>
           <p className="text-xs sm:text-sm text-[#334155]">
@@ -135,26 +135,26 @@ export const DashboardView: React.FC<Props> = ({
         </div>
 
         {/* Live Metric Pill Badges */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/55 backdrop-blur-md border border-white/80 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] text-xs font-mono font-medium text-[#0F172A] tabular-nums">
-            <FileSpreadsheet className="w-3.5 h-3.5 text-sky-700" />
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+          <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-white/55 backdrop-blur-md border border-white/80 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] text-[11px] sm:text-xs font-mono font-medium text-[#0F172A] tabular-nums">
+            <FileSpreadsheet className="w-3.5 h-3.5 text-sky-700 shrink-0" />
             <span>10 Appendices</span>
           </span>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50/70 backdrop-blur-md border border-emerald-200/85 text-xs font-mono font-medium text-teal-900 tabular-nums shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-            <Lock className="w-3 h-3 text-teal-700" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-emerald-50/70 backdrop-blur-md border border-emerald-200/85 text-[11px] sm:text-xs font-mono font-medium text-teal-900 tabular-nums shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+            <Lock className="w-3 h-3 text-teal-700 shrink-0" />
             <span>{totalCommitted} Locked</span>
           </span>
 
           <span
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full backdrop-blur-md border text-xs font-mono font-medium shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] ${
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full backdrop-blur-md border text-[11px] sm:text-xs font-mono font-medium shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] ${
               isSupabaseLive
                 ? 'bg-cyan-50/75 border-cyan-200/85 text-cyan-900'
                 : 'bg-white/55 border-white/80 text-[#334155]'
             }`}
           >
             <span
-              className={`w-1.5 h-1.5 rounded-full ${
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                 isSupabaseLive ? 'bg-emerald-500' : 'bg-sky-500'
               }`}
             />
@@ -166,7 +166,7 @@ export const DashboardView: React.FC<Props> = ({
               type="button"
               onClick={onExportAllPdf}
               disabled={totalCommitted === 0 || isExportingBatchPdf}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 hover:bg-white/95 border border-white/90 hover:border-teal-400/80 text-xs font-semibold text-[#0F172A] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_12px_-4px_rgba(14,116,144,0.16)] transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed tabular-nums"
+              className="inline-flex items-center gap-1.5 px-3 py-1 min-h-[34px] rounded-full bg-white/75 hover:bg-white/95 border border-white/90 hover:border-teal-400/80 text-xs font-semibold text-[#0F172A] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_12px_-4px_rgba(14,116,144,0.16)] transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed tabular-nums"
               title={
                 totalCommitted === 0
                   ? 'Commit and lock at least one GAM form to export a filing PDF'
@@ -191,8 +191,8 @@ export const DashboardView: React.FC<Props> = ({
       </section>
 
       {/* Unified Filter & Search Toolbar */}
-      <section className="space-y-4">
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <section className="space-y-3.5 sm:space-y-4">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 sm:gap-3">
           {/* Glossy Category Filter Pills */}
           <div className="flex flex-wrap items-center gap-1.5">
             {categories.map((cat) => {
@@ -202,7 +202,7 @@ export const DashboardView: React.FC<Props> = ({
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-3 sm:px-3.5 py-1.5 min-h-[36px] rounded-full text-xs font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
                     active
                       ? AERO_PRIMARY_BTN
                       : 'bg-white/[0.42] backdrop-blur-md text-[#334155] border border-white/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_6px_16px_-4px_rgba(14,116,144,0.1)] hover:bg-white/60 hover:text-[#0F172A] hover:border-teal-400/75'
@@ -215,62 +215,64 @@ export const DashboardView: React.FC<Props> = ({
           </div>
 
           {/* See-Through Frosted Glass Search Input, Grid/List View Toggle & History */}
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
-            <div className="relative flex-1 sm:w-60 lg:w-64 min-w-[180px]">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full lg:w-auto">
+            <div className="relative w-full sm:w-60 lg:w-64 min-w-0">
               <Search className="w-4 h-4 text-sky-800 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
               <input
                 type="text"
-                className={`w-full pl-9 pr-4 py-2 ${GLASS_PANEL} rounded-xl text-xs text-[#0F172A] placeholder:text-[#334155]/80 outline-none focus:border-teal-400/80 focus:bg-white/65 transition`}
+                className={`w-full pl-9 pr-4 py-2 min-h-[38px] ${GLASS_PANEL} rounded-xl text-xs text-[#0F172A] placeholder:text-[#334155]/80 outline-none focus:border-teal-400/80 focus:bg-white/65 transition`}
                 placeholder="Search appendix, form, or ref no..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
 
-            <div
-              className={`inline-flex items-center p-1 ${GLASS_PANEL} rounded-xl shrink-0`}
-              role="group"
-              aria-label="Directory view mode"
-            >
-              <button
-                type="button"
-                onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-lg transition cursor-pointer ${
-                  viewMode === 'grid'
-                    ? AERO_PRIMARY_BTN
-                    : 'text-[#334155] hover:text-[#0F172A]'
-                }`}
-                title="Grid view"
-                aria-label="Grid view"
+            <div className="flex items-center justify-between sm:justify-start gap-2 shrink-0">
+              <div
+                className={`inline-flex items-center p-1 ${GLASS_PANEL} rounded-xl shrink-0`}
+                role="group"
+                aria-label="Directory view mode"
               >
-                <LayoutGrid className="w-3.5 h-3.5 relative z-10" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('table')}
-                className={`p-1.5 rounded-lg transition cursor-pointer ${
-                  viewMode === 'table'
-                    ? AERO_PRIMARY_BTN
-                    : 'text-[#334155] hover:text-[#0F172A]'
-                }`}
-                title="List view"
-                aria-label="List view"
-              >
-                <List className="w-3.5 h-3.5 relative z-10" />
-              </button>
-            </div>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('grid')}
+                  className={`p-1.5 min-h-[30px] min-w-[30px] flex items-center justify-center rounded-lg transition cursor-pointer ${
+                    viewMode === 'grid'
+                      ? AERO_PRIMARY_BTN
+                      : 'text-[#334155] hover:text-[#0F172A]'
+                  }`}
+                  title="Grid view"
+                  aria-label="Grid view"
+                >
+                  <LayoutGrid className="w-3.5 h-3.5 relative z-10" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('table')}
+                  className={`p-1.5 min-h-[30px] min-w-[30px] flex items-center justify-center rounded-lg transition cursor-pointer ${
+                    viewMode === 'table'
+                      ? AERO_PRIMARY_BTN
+                      : 'text-[#334155] hover:text-[#0F172A]'
+                  }`}
+                  title="List view"
+                  aria-label="List view"
+                >
+                  <List className="w-3.5 h-3.5 relative z-10" />
+                </button>
+              </div>
 
-            {onOpenHistory && (
-              <button
-                type="button"
-                onClick={onOpenHistory}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 ${GLASS_PANEL} hover:bg-white/65 hover:border-teal-400/80 rounded-xl text-xs font-semibold text-[#0F172A] transition cursor-pointer whitespace-nowrap shrink-0 tabular-nums`}
-                title="Open saved incomplete drafts & document history"
-              >
-                <History className="w-3.5 h-3.5 text-sky-700 shrink-0" />
-                <span>{draftHistoryCount > 0 ? `History (${draftHistoryCount})` : 'History'}</span>
-              </button>
-            )}
+              {onOpenHistory && (
+                <button
+                  type="button"
+                  onClick={onOpenHistory}
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] ${GLASS_PANEL} hover:bg-white/65 hover:border-teal-400/80 rounded-xl text-xs font-semibold text-[#0F172A] transition cursor-pointer whitespace-nowrap shrink-0 tabular-nums`}
+                  title="Open saved incomplete drafts & document history"
+                >
+                  <History className="w-3.5 h-3.5 text-sky-700 shrink-0" />
+                  <span>{draftHistoryCount > 0 ? `History (${draftHistoryCount})` : 'History'}</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -290,7 +292,7 @@ export const DashboardView: React.FC<Props> = ({
             </button>
           </div>
         ) : viewMode === 'grid' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {filteredItems.map((item) => {
               const IconComp = item.icon;
               const simpleDesc = SIMPLE_DESCRIPTIONS[item.key] || item.desc;
@@ -308,7 +310,7 @@ export const DashboardView: React.FC<Props> = ({
                   key={item.key}
                   type="button"
                   onClick={() => onSelectAppendix(item.key)}
-                  className={`text-left rounded-2xl p-5 ${GLASS_PANEL} transition-all duration-200 flex flex-col justify-between cursor-pointer group hover:-translate-y-0.5 hover:bg-white/60 hover:border-teal-400/75 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_16px_32px_-8px_rgba(13,148,136,0.22)] ${
+                  className={`text-left rounded-2xl p-4 sm:p-5 ${GLASS_PANEL} transition-all duration-200 flex flex-col justify-between cursor-pointer group hover:-translate-y-0.5 hover:bg-white/60 hover:border-teal-400/75 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_16px_32px_-8px_rgba(13,148,136,0.22)] ${
                     isRecent ? 'border-teal-400/80 ring-1 ring-teal-500/25' : ''
                   }`}
                 >
@@ -385,13 +387,13 @@ export const DashboardView: React.FC<Props> = ({
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-white/45 border-b border-white/70 text-[#0F172A] font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
-                    <th className="py-3 px-4 w-32">Appendix</th>
-                    <th className="py-3 px-4">Form Title</th>
-                    <th className="py-3 px-4 hidden sm:table-cell">Category</th>
-                    <th className="py-3 px-4 w-28">Status</th>
-                    <th className="py-3 px-4 hidden md:table-cell">Active Ref No.</th>
-                    <th className="py-3 px-4 text-right w-24">Saved</th>
-                    <th className="py-3 px-4 text-right w-14"></th>
+                    <th className="py-2.5 px-3 sm:py-3 sm:px-4 w-24 sm:w-32">Appendix</th>
+                    <th className="py-2.5 px-3 sm:py-3 sm:px-4">Form Title</th>
+                    <th className="py-2.5 px-3 sm:py-3 sm:px-4 hidden sm:table-cell">Category</th>
+                    <th className="py-2.5 px-3 sm:py-3 sm:px-4 w-24 sm:w-28">Status</th>
+                    <th className="py-2.5 px-3 sm:py-3 sm:px-4 hidden md:table-cell">Active Ref No.</th>
+                    <th className="py-2.5 px-3 sm:py-3 sm:px-4 text-right w-16 sm:w-24">Saved</th>
+                    <th className="py-2.5 px-2.5 sm:py-3 sm:px-4 text-right w-10 sm:w-14"></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/70">
@@ -406,10 +408,10 @@ export const DashboardView: React.FC<Props> = ({
                         onClick={() => onSelectAppendix(item.key)}
                         className="bg-white/20 border-b border-white/70 last:border-b-0 hover:bg-white/65 hover:bg-gradient-to-r hover:from-emerald-100/35 hover:via-white/65 hover:to-cyan-100/35 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),inset_0_-1px_0_rgba(20,184,166,0.12)] transition-all duration-150 cursor-pointer group"
                       >
-                        <td className="py-3 px-4 font-mono font-bold text-[#0F172A] whitespace-nowrap">
+                        <td className="py-2.5 px-3 sm:py-3 sm:px-4 font-mono font-bold text-[#0F172A] whitespace-nowrap">
                           {item.code}
                         </td>
-                        <td className="py-3 px-4 min-w-0">
+                        <td className="py-2.5 px-3 sm:py-3 sm:px-4 min-w-0">
                           <div className="font-semibold text-[#0F172A] group-hover:text-teal-950 transition-colors break-words">
                             {item.name}
                           </div>

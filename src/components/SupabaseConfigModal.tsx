@@ -86,7 +86,7 @@ export const SupabaseConfigModal: React.FC<Props> = ({ isOpen, onClose, onConfig
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-sky-950/30 backdrop-blur-xs p-4 no-print"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-sky-950/30 backdrop-blur-xs p-2.5 sm:p-4 no-print"
       role="dialog"
       aria-modal="true"
       aria-label="PhilLedger Supabase Database Integration"
@@ -96,18 +96,18 @@ export const SupabaseConfigModal: React.FC<Props> = ({ isOpen, onClose, onConfig
         }
       }}
     >
-      <div className="bg-white/80 backdrop-blur-xl rounded-2xl w-full max-w-lg max-h-[92vh] flex flex-col border border-white/90 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_20px_50px_-12px_rgba(2,132,199,0.28)] text-[#0F172A] overflow-hidden">
+      <div className="bg-white/80 backdrop-blur-xl rounded-2xl w-full max-w-lg max-h-[94dvh] sm:max-h-[92vh] flex flex-col border border-white/90 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_20px_50px_-12px_rgba(2,132,199,0.28)] text-[#0F172A] overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-white/80 flex items-center justify-between bg-gradient-to-r from-sky-100/75 via-emerald-50/75 to-cyan-100/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="relative overflow-hidden p-2 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 text-white shadow-sm shadow-teal-600/25 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none">
+        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-white/80 flex items-center justify-between gap-2.5 bg-gradient-to-r from-sky-100/75 via-emerald-50/75 to-cyan-100/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="relative overflow-hidden p-2 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 text-white shadow-sm shadow-teal-600/25 shrink-0 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none">
               <Database className="w-5 h-5 relative z-10" />
             </div>
-            <div>
-              <h2 className="text-sm font-bold tracking-tight text-[#0F172A]">
+            <div className="min-w-0">
+              <h2 className="text-sm font-bold tracking-tight text-[#0F172A] truncate">
                 PhilLedger Supabase Database Integration
               </h2>
-              <p className="text-xs text-[#334155]">
+              <p className="text-[11px] sm:text-xs text-[#334155] truncate">
                 Configure live PostgreSQL remote database or offline local storage
               </p>
             </div>
@@ -115,14 +115,14 @@ export const SupabaseConfigModal: React.FC<Props> = ({ isOpen, onClose, onConfig
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-[#334155] hover:text-[#0F172A] rounded-xl hover:bg-white/80 border border-transparent hover:border-white/90 transition cursor-pointer"
+            className="p-1.5 text-[#334155] hover:text-[#0F172A] rounded-xl hover:bg-white/80 border border-transparent hover:border-white/90 transition cursor-pointer shrink-0"
             aria-label="Close Supabase configuration modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-5 space-y-4 overflow-y-auto scrollbar-thin">
+        <div className="p-4 sm:p-5 space-y-4 overflow-y-auto scrollbar-thin">
           <div className="p-3.5 bg-white/65 backdrop-blur-md border border-white/85 rounded-xl text-xs text-[#334155] leading-relaxed shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
             <strong className="text-[#0F172A]">Live Sync &amp; Accounts:</strong> All 10 GAM forms and registered <span className="font-mono text-[#0F172A]">user_accounts</span> sync automatically with Supabase (no email confirmation needed), with seamless local storage fallback when offline.
           </div>
@@ -157,23 +157,23 @@ export const SupabaseConfigModal: React.FC<Props> = ({ isOpen, onClose, onConfig
 
           {/* SQL Migration / user_accounts Setup */}
           <div className="bg-white/60 border border-white/85 rounded-xl overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-            <div className="px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div className="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => setShowSql((v) => !v)}
-                className="flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] hover:text-teal-800 cursor-pointer"
+                className="flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] hover:text-teal-800 cursor-pointer text-left"
               >
                 {showSql ? (
-                  <ChevronUp className="w-3.5 h-3.5 text-teal-700" />
+                  <ChevronUp className="w-3.5 h-3.5 text-teal-700 shrink-0" />
                 ) : (
-                  <ChevronDown className="w-3.5 h-3.5 text-teal-700" />
+                  <ChevronDown className="w-3.5 h-3.5 text-teal-700 shrink-0" />
                 )}
-                <span>SQL Editor Setup (user_accounts &amp; Full Schema)</span>
+                <span>SQL Editor Setup (user_accounts &amp; Schema)</span>
               </button>
               <button
                 type="button"
                 onClick={handleCopySql}
-                className="inline-flex items-center gap-1 px-2.5 py-1 bg-white/85 hover:bg-white border border-white/90 hover:border-teal-400/80 rounded-lg text-[11px] font-semibold text-teal-800 cursor-pointer transition"
+                className="inline-flex items-center gap-1 px-2.5 py-1 bg-white/85 hover:bg-white border border-white/90 hover:border-teal-400/80 rounded-lg text-[11px] font-semibold text-teal-800 cursor-pointer transition shrink-0 ml-auto"
               >
                 {copiedSql ? (
                   <>
@@ -190,7 +190,7 @@ export const SupabaseConfigModal: React.FC<Props> = ({ isOpen, onClose, onConfig
             </div>
             {showSql && (
               <div className="px-3.5 pb-3 pt-2 border-t border-sky-950/10 space-y-2">
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => {

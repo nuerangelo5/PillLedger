@@ -97,9 +97,9 @@ export const SidebarNav: React.FC<Props> = ({
         onClick={onClose}
       />
 
-      <aside className="relative w-full max-w-xs sm:w-80 h-full bg-white/70 backdrop-blur-xl text-[#0F172A] border-l border-white/90 shadow-[inset_1.5px_0_1px_rgba(255,255,255,0.95),-12px_0_40px_-8px_rgba(2,132,199,0.22)] z-10 flex flex-col select-none">
+      <aside className="relative w-[88vw] max-w-xs sm:w-80 h-full bg-white/70 backdrop-blur-xl text-[#0F172A] border-l border-white/90 shadow-[inset_1.5px_0_1px_rgba(255,255,255,0.95),-12px_0_40px_-8px_rgba(2,132,199,0.22)] z-10 flex flex-col select-none">
         {/* Drawer Header */}
-        <div className="px-5 py-4 border-b border-white/75 flex items-center justify-between shrink-0 bg-gradient-to-r from-sky-100/75 via-emerald-50/75 to-cyan-100/75 shadow-[inset_0_-1px_0_rgba(14,116,144,0.08)]">
+        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-white/75 flex items-center justify-between shrink-0 bg-gradient-to-r from-sky-100/75 via-emerald-50/75 to-cyan-100/75 shadow-[inset_0_-1px_0_rgba(14,116,144,0.08)]">
           <div className="min-w-0">
             <h2 className="font-bold text-base tracking-tight text-[#0F172A]">
               Switch Form
@@ -111,7 +111,7 @@ export const SidebarNav: React.FC<Props> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-[#334155] hover:text-[#0F172A] rounded-xl hover:bg-white/80 border border-transparent hover:border-white/90 transition cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-600"
+            className="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center text-[#334155] hover:text-[#0F172A] rounded-xl hover:bg-white/80 border border-transparent hover:border-white/90 transition cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-600"
             aria-label="Close form switcher"
           >
             <X className="w-4 h-4" />

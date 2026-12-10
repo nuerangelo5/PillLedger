@@ -149,10 +149,11 @@ export const PrintPreviewModal: React.FC<Props> = ({
     if (previewZoom === 'fit') {
       const aspectRatio = isLandscape ? 297 / 210 : 210 / 297;
       if (deskSize.width > 0 && deskSize.height > 0) {
-        const availW = Math.max(240, deskSize.width - 48);
-        const availH = Math.max(240, deskSize.height - 68);
+        const horizPad = deskSize.width < 480 ? 20 : 48;
+        const availW = Math.max(200, deskSize.width - horizPad);
+        const availH = Math.max(220, deskSize.height - 68);
         const fitW = Math.floor(Math.min(availW, availH * aspectRatio, isLandscape ? 820 : 580));
-        const clampedW = Math.max(240, fitW);
+        const clampedW = Math.min(availW, Math.max(200, fitW));
         return {
           width: `${clampedW}px`
         };
@@ -172,7 +173,7 @@ export const PrintPreviewModal: React.FC<Props> = ({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 bg-sky-950/35 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
+      className="no-print fixed inset-0 z-50 bg-sky-950/35 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-labelledby="print-preview-title"
@@ -182,9 +183,9 @@ export const PrintPreviewModal: React.FC<Props> = ({
         }
       }}
     >
-      <div className="bg-white/85 backdrop-blur-xl border border-white/90 rounded-2xl shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_24px_56px_-12px_rgba(2,132,199,0.3)] w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden text-[#0F172A]">
+      <div className="bg-white/85 backdrop-blur-xl border border-white/90 rounded-2xl shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_24px_56px_-12px_rgba(2,132,199,0.3)] w-full max-w-5xl max-h-[94dvh] sm:max-h-[92vh] flex flex-col overflow-hidden text-[#0F172A]">
         {/* Frosted Header */}
-        <div className="bg-white/60 backdrop-blur-md px-5 py-3.5 flex items-center justify-between border-b border-white/75 shrink-0 gap-3">
+        <div className="bg-white/60 backdrop-blur-md px-3.5 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between border-b border-white/75 shrink-0 gap-2.5">
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative overflow-hidden w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 via-sky-500 to-cyan-600 text-white shadow-sm shadow-sky-600/25 flex items-center justify-center shrink-0 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none">
               <Printer className="w-4 h-4 relative z-10" />
@@ -215,10 +216,10 @@ export const PrintPreviewModal: React.FC<Props> = ({
         </div>
 
         {/* Preview Controls Bar */}
-        <div className="bg-white/55 border-b border-white/75 px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 text-xs">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="bg-white/55 border-b border-white/75 px-3.5 sm:px-5 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-3 shrink-0 text-xs">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {/* Orientation Segmented Control */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="text-[11px] font-semibold text-[#334155] whitespace-nowrap">
                 Layout
               </span>
@@ -234,7 +235,7 @@ export const PrintPreviewModal: React.FC<Props> = ({
                         setOrientationPref(opt.value);
                         void runCapture(opt.value);
                       }}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50 ${
+                      className={`px-2 sm:px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50 ${
                         active
                           ? 'bg-white text-[#0F172A] shadow-2xs font-semibold'
                           : 'text-[#334155] hover:text-[#0F172A]'
@@ -249,8 +250,8 @@ export const PrintPreviewModal: React.FC<Props> = ({
 
             {paginated && (
               <span className="text-[11px] text-[#334155] font-medium tabular-nums whitespace-nowrap">
-                {isLandscape ? 'A4 Landscape (297 × 210 mm)' : 'A4 Portrait (210 × 297 mm)'} ·{' '}
-                {totalPages} {totalPages === 1 ? 'Page' : 'Pages'}
+                {isLandscape ? 'A4 Landscape' : 'A4 Portrait'} · {totalPages}{' '}
+                {totalPages === 1 ? 'Page' : 'Pages'}
               </span>
             )}
           </div>
@@ -294,7 +295,7 @@ export const PrintPreviewModal: React.FC<Props> = ({
         {/* Scrollable Pure-White A4 Paper Preview Desk */}
         <div
           ref={deskRef}
-          className="flex-1 overflow-auto bg-slate-200/75 p-4 sm:p-6 flex flex-col items-center gap-6 scrollbar-thin"
+          className="flex-1 overflow-auto bg-slate-200/75 p-2.5 sm:p-6 flex flex-col items-center gap-4 sm:gap-6 scrollbar-thin"
         >
           {isCapturing ? (
             <div
@@ -360,18 +361,18 @@ export const PrintPreviewModal: React.FC<Props> = ({
         </div>
 
         {/* Frosted Footer Actions */}
-        <div className="px-4 sm:px-5 py-3.5 bg-white/65 backdrop-blur-md border-t border-white/75 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="px-3.5 sm:px-5 py-3 sm:py-3.5 bg-white/65 backdrop-blur-md border-t border-white/75 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 shrink-0">
           <div className="text-[11px] text-[#334155] min-w-0 truncate">
-            <span>Pure #FFFFFF A4 output · Output file: </span>
+            <span>Pure #FFFFFF A4 output · File: </span>
             <span className="font-mono font-semibold text-[#0F172A]">{filenameBase}.pdf</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0 ml-auto">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto shrink-0 sm:ml-auto">
             <button
               type="button"
               onClick={onClose}
               disabled={isPrinting}
-              className="px-4 py-2 bg-white/80 hover:bg-white text-[#334155] hover:text-[#0F172A] border border-white/90 ring-1 ring-sky-900/10 rounded-xl text-xs font-semibold shadow-2xs transition cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="px-3 sm:px-4 py-2 min-h-[38px] bg-white/80 hover:bg-white text-[#334155] hover:text-[#0F172A] border border-white/90 ring-1 ring-sky-900/10 rounded-xl text-xs font-semibold shadow-2xs transition cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               Back to Form
             </button>
@@ -383,17 +384,17 @@ export const PrintPreviewModal: React.FC<Props> = ({
                 if (!captured) return;
                 onDownloadFromPreview(captured.canvas, resolvedOrientation);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-50/90 hover:bg-emerald-100/95 text-teal-900 border border-emerald-300/85 rounded-xl text-xs font-semibold shadow-2xs transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 min-h-[38px] bg-emerald-50/90 hover:bg-emerald-100/95 text-teal-900 border border-emerald-300/85 rounded-xl text-xs font-semibold shadow-2xs transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
             >
-              <FileDown className="w-3.5 h-3.5 text-teal-700" />
-              <span>Download A4 PDF</span>
+              <FileDown className="w-3.5 h-3.5 text-teal-700 shrink-0" />
+              <span>Download PDF</span>
             </button>
 
             <button
               type="button"
               disabled={isPrinting}
               onClick={() => onPrint(resolvedOrientation)}
-              className="relative overflow-hidden inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-b from-sky-400 via-sky-500 to-cyan-600 hover:from-sky-300 hover:to-cyan-500 text-white border border-sky-400/80 rounded-xl text-xs font-semibold shadow-md shadow-sky-600/25 transition cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none"
+              className="col-span-2 sm:col-span-1 relative overflow-hidden inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] bg-gradient-to-b from-sky-400 via-sky-500 to-cyan-600 hover:from-sky-300 hover:to-cyan-500 text-white border border-sky-400/80 rounded-xl text-xs font-semibold shadow-md shadow-sky-600/25 transition cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none"
             >
               {isPrinting ? (
                 <>

@@ -97,7 +97,7 @@ export const ProcurementWorkflowModal: React.FC<Props> = ({ isOpen, onClose, onS
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-sky-950/30 backdrop-blur-xs p-4 no-print"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-sky-950/30 backdrop-blur-xs p-2.5 sm:p-4 no-print"
       role="dialog"
       aria-modal="true"
       aria-label="PhilLedger Procurement and Accounting Cycle"
@@ -105,18 +105,18 @@ export const ProcurementWorkflowModal: React.FC<Props> = ({ isOpen, onClose, onS
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white/75 backdrop-blur-xl rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col border border-white/90 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_20px_50px_-12px_rgba(2,132,199,0.28)] text-[#0F172A] overflow-hidden">
+      <div className="bg-white/75 backdrop-blur-xl rounded-2xl w-full max-w-3xl max-h-[94dvh] sm:max-h-[90vh] flex flex-col border border-white/90 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_20px_50px_-12px_rgba(2,132,199,0.28)] text-[#0F172A] overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-white/80 flex items-center justify-between bg-gradient-to-r from-sky-100/75 via-emerald-50/75 to-cyan-100/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
-          <div className="flex items-center gap-3">
-            <div className="relative overflow-hidden p-2 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 text-white shadow-sm shadow-teal-600/25 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none">
+        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-white/80 flex items-center justify-between gap-2.5 bg-gradient-to-r from-sky-100/75 via-emerald-50/75 to-cyan-100/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="relative overflow-hidden p-2 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 text-white shadow-sm shadow-teal-600/25 shrink-0 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none">
               <BookOpen className="w-5 h-5 relative z-10" />
             </div>
-            <div>
-              <h2 className="text-sm sm:text-base font-bold tracking-tight text-[#0F172A]">
+            <div className="min-w-0">
+              <h2 className="text-sm sm:text-base font-bold tracking-tight text-[#0F172A] truncate">
                 PhilLedger Procurement &amp; Accounting Cycle
               </h2>
-              <p className="text-xs text-[#334155]">
+              <p className="text-[11px] sm:text-xs text-[#334155] truncate">
                 End-to-End Workflow under Commission on Audit (COA) GAM Rules
               </p>
             </div>
@@ -124,7 +124,7 @@ export const ProcurementWorkflowModal: React.FC<Props> = ({ isOpen, onClose, onS
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-[#334155] hover:text-[#0F172A] rounded-xl hover:bg-white/80 border border-transparent hover:border-white/90 transition cursor-pointer"
+            className="p-1.5 text-[#334155] hover:text-[#0F172A] rounded-xl hover:bg-white/80 border border-transparent hover:border-white/90 transition cursor-pointer shrink-0"
             aria-label="Close workflow modal"
           >
             <X className="w-5 h-5" />
@@ -132,7 +132,7 @@ export const ProcurementWorkflowModal: React.FC<Props> = ({ isOpen, onClose, onS
         </div>
 
         {/* Steps List */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-3 bg-white/30 scrollbar-thin">
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-3 bg-white/30 scrollbar-thin">
           {steps.map((step) => (
             <div
               key={step.number}
@@ -173,14 +173,14 @@ export const ProcurementWorkflowModal: React.FC<Props> = ({ isOpen, onClose, onS
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3.5 bg-white/65 backdrop-blur-md border-t border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] flex items-center justify-between gap-3 text-xs">
-          <span className="text-[#334155] font-medium">
+        <div className="px-4 sm:px-5 py-3 sm:py-3.5 bg-white/65 backdrop-blur-md border-t border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] flex flex-wrap items-center justify-between gap-2.5 text-xs shrink-0">
+          <span className="text-[#334155] font-medium min-w-0">
             Click any step to open its official digitized form template.
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 bg-white/80 hover:bg-white text-[#0F172A] border border-white/90 hover:border-teal-400/80 rounded-xl font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_12px_-4px_rgba(2,132,199,0.12)] transition cursor-pointer shrink-0"
+            className="px-4 py-1.5 min-h-[34px] bg-white/80 hover:bg-white text-[#0F172A] border border-white/90 hover:border-teal-400/80 rounded-xl font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_12px_-4px_rgba(2,132,199,0.12)] transition cursor-pointer shrink-0 ml-auto"
           >
             Close
           </button>

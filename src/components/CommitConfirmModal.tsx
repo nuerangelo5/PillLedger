@@ -40,7 +40,7 @@ export const CommitConfirmModal: React.FC<Props> = ({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 bg-sky-950/30 backdrop-blur-xs flex items-center justify-center p-4"
+      className="no-print fixed inset-0 z-50 bg-sky-950/30 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="commit-confirm-title"
@@ -48,18 +48,18 @@ export const CommitConfirmModal: React.FC<Props> = ({
         if (e.target === e.currentTarget && !isSaving) onCancel();
       }}
     >
-      <div className="bg-white/80 backdrop-blur-xl border border-white/90 rounded-2xl shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_20px_50px_-12px_rgba(2,132,199,0.28)] w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden text-[#0F172A]">
+      <div className="bg-white/80 backdrop-blur-xl border border-white/90 rounded-2xl shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_20px_50px_-12px_rgba(2,132,199,0.28)] w-full max-w-lg max-h-[94dvh] sm:max-h-[92vh] flex flex-col overflow-hidden text-[#0F172A]">
         {/* Frosted Glass Header */}
-        <div className="bg-white/55 backdrop-blur-md text-[#0F172A] px-5 py-4 flex items-center justify-between border-b border-white/75 shrink-0">
-          <div className="flex items-center gap-2.5">
+        <div className="bg-white/55 backdrop-blur-md text-[#0F172A] px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-2.5 border-b border-white/75 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
             <div className="relative overflow-hidden w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 text-white shadow-sm shadow-teal-600/20 flex items-center justify-center shrink-0 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none">
               <Lock className="w-4 h-4 relative z-10" />
             </div>
-            <div>
-              <h2 id="commit-confirm-title" className="text-sm font-bold tracking-tight text-[#0F172A]">
+            <div className="min-w-0">
+              <h2 id="commit-confirm-title" className="text-sm font-bold tracking-tight text-[#0F172A] truncate">
                 Commit &amp; Permanently Lock Record
               </h2>
-              <p className="text-[11px] text-[#334155]">
+              <p className="text-[11px] text-[#334155] truncate">
                 Data Immutability (WORM) · Recorded to Compliance Audit Log
               </p>
             </div>
@@ -68,7 +68,7 @@ export const CommitConfirmModal: React.FC<Props> = ({
             type="button"
             onClick={onCancel}
             disabled={isSaving}
-            className="text-[#334155] hover:text-[#0F172A] hover:bg-white/75 p-1.5 rounded-lg transition cursor-pointer disabled:opacity-40"
+            className="text-[#334155] hover:text-[#0F172A] hover:bg-white/75 p-1.5 rounded-lg transition cursor-pointer disabled:opacity-40 shrink-0"
             aria-label="Close confirmation dialog"
           >
             <X className="w-4 h-4" />
@@ -76,7 +76,7 @@ export const CommitConfirmModal: React.FC<Props> = ({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4 scrollbar-thin">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 scrollbar-thin">
           {/* Translucent Document & Audit Metadata Box */}
           <div className="bg-white/65 backdrop-blur-md border border-white/85 rounded-xl p-3.5 space-y-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
             <div className="flex items-center justify-between text-xs gap-3">
@@ -170,12 +170,12 @@ export const CommitConfirmModal: React.FC<Props> = ({
         </div>
 
         {/* Frosted Footer Actions */}
-        <div className="px-5 py-3.5 bg-white/55 backdrop-blur-md border-t border-white/75 flex items-center justify-end gap-2.5 shrink-0">
+        <div className="px-4 sm:px-5 py-3 sm:py-3.5 bg-white/55 backdrop-blur-md border-t border-white/75 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onCancel}
             disabled={isSaving}
-            className="px-4 py-2 bg-white/75 hover:bg-white/95 text-[#334155] hover:text-[#0F172A] border border-white/90 ring-1 ring-sky-900/10 rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer disabled:opacity-50"
+            className="w-full sm:w-auto px-4 py-2 min-h-[38px] bg-white/75 hover:bg-white/95 text-[#334155] hover:text-[#0F172A] border border-white/90 ring-1 ring-sky-900/10 rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer disabled:opacity-50"
           >
             Back to Draft
           </button>
@@ -183,7 +183,7 @@ export const CommitConfirmModal: React.FC<Props> = ({
             type="button"
             onClick={onConfirm}
             disabled={isSaving || hasErrors}
-            className="relative overflow-hidden inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:via-teal-400 hover:to-cyan-500 text-white border border-teal-400/80 rounded-xl text-xs font-semibold shadow-md shadow-teal-600/25 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none"
+            className="w-full sm:w-auto relative overflow-hidden inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-400 hover:via-teal-400 hover:to-cyan-500 text-white border border-teal-400/80 rounded-xl text-xs font-semibold shadow-md shadow-teal-600/25 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none"
           >
             {isSaving ? (
               <>

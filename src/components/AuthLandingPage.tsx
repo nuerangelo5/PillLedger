@@ -207,13 +207,13 @@ export const AuthLandingPage: React.FC<Props> = ({
       </header>
 
       {/* Main Split Hero + Auth Stage */}
-      <main className="relative flex-1 flex items-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-clip">
+      <main className="relative flex-1 flex items-center py-5 sm:py-10 lg:py-12 px-3 sm:px-6 lg:px-8 overflow-x-clip">
         <AeroBubbles isDashboard />
 
-        <div className="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left Column: University Identity & System Value */}
-          <section className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-white/55 backdrop-blur-md border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.92),0_6px_18px_-6px_rgba(14,116,144,0.14)]">
+        <div className="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start lg:items-center">
+          {/* Left Column (appears below Auth card on mobile/portrait tablets): University Identity & System Value */}
+          <section className="lg:col-span-7 order-2 lg:order-1 space-y-5 sm:space-y-6">
+            <div className="hidden lg:inline-flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-white/55 backdrop-blur-md border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.92),0_6px_18px_-6px_rgba(14,116,144,0.14)]">
               <img
                 src={ADSSU_LOGO_SRC}
                 alt="Agusan del Sur State University Seal"
@@ -230,25 +230,25 @@ export const AuthLandingPage: React.FC<Props> = ({
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5 sm:space-y-3">
               <h1
-                className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#0F172A] leading-[1.12]"
+                className="text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#0F172A] leading-[1.14]"
                 style={{ textWrap: 'balance' }}
               >
                 Digital Government Accounting &amp; Procurement Ledger
               </h1>
-              <p className="text-sm sm:text-base text-[#334155] leading-relaxed max-w-xl">
+              <p className="text-xs sm:text-base text-[#334155] leading-relaxed max-w-xl">
                 Prepare, compute, verify, and permanently lock official COA GAM Volume II forms
                 in one unified workspace — built for accurate university accounting and clean A4 filing.
               </p>
             </div>
 
             {/* 2x2 Frosted Capabilities Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
               {capabilities.map((cap) => {
                 const IconComp = cap.icon;
                 return (
-                  <div key={cap.title} className={`${GLASS_TILE} rounded-2xl p-4 flex items-start gap-3`}>
+                  <div key={cap.title} className={`${GLASS_TILE} rounded-2xl p-3.5 sm:p-4 flex items-start gap-3`}>
                     <div className="relative overflow-hidden p-2 rounded-xl bg-gradient-to-br from-sky-400/25 via-teal-400/20 to-emerald-400/25 border border-white/90 text-teal-800 shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/30 after:pointer-events-none">
                       <IconComp className="w-4 h-4 relative z-10" />
                     </div>
@@ -266,9 +266,27 @@ export const AuthLandingPage: React.FC<Props> = ({
             </div>
           </section>
 
-          {/* Right Column: Frosted Glass Sign In / Register Card */}
-          <section className="lg:col-span-5">
-            <div className={`${GLASS_CARD} rounded-2xl p-6 sm:p-7 space-y-5`}>
+          {/* Right Column (shown first on mobile/tablet): Frosted Glass Sign In / Register Card */}
+          <section className="lg:col-span-5 order-1 lg:order-2 space-y-3">
+            {/* Compact Mobile University Banner */}
+            <div className="flex lg:hidden items-center gap-2.5 px-3 py-2 rounded-2xl bg-white/55 backdrop-blur-md border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.92),0_6px_18px_-6px_rgba(14,116,144,0.14)]">
+              <img
+                src={ADSSU_LOGO_SRC}
+                alt="Agusan del Sur State University Seal"
+                className="w-8 h-8 object-contain shrink-0 select-none"
+                referrerPolicy="no-referrer"
+              />
+              <div className="min-w-0 leading-tight">
+                <div className="text-xs font-bold text-[#0F172A] truncate">
+                  Agusan del Sur State University
+                </div>
+                <div className="text-[11px] font-medium text-[#334155] truncate">
+                  Government Accounting &amp; Procurement Workspace
+                </div>
+              </div>
+            </div>
+
+            <div className={`${GLASS_CARD} rounded-2xl p-5 sm:p-7 space-y-4 sm:space-y-5`}>
               {/* Mode Switcher */}
               <div
                 className="grid grid-cols-2 gap-1 p-1 bg-white/60 backdrop-blur-md rounded-xl border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
@@ -516,7 +534,7 @@ export const AuthLandingPage: React.FC<Props> = ({
       </main>
 
       {/* Footer */}
-      <footer className="bg-white/[0.42] backdrop-blur-md text-[#334155] border-t border-white/75 text-xs py-4 px-6">
+      <footer className="bg-white/[0.42] backdrop-blur-md text-[#334155] border-t border-white/75 text-xs py-4 px-4 sm:px-6 text-center sm:text-left">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span className="font-medium">
             PhilLedger · Agusan del Sur State University · COA GAM Volume II

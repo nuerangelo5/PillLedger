@@ -213,7 +213,7 @@ export const AuditLogModal: React.FC<Props> = ({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-sky-950/30 backdrop-blur-xs p-4"
+      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-sky-950/30 backdrop-blur-xs p-2.5 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="audit-log-modal-title"
@@ -223,9 +223,9 @@ export const AuditLogModal: React.FC<Props> = ({
         }
       }}
     >
-      <div className="bg-white/75 backdrop-blur-xl rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col border border-white/90 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_20px_50px_-12px_rgba(2,132,199,0.28)] text-[#0F172A] overflow-hidden">
+      <div className="bg-white/75 backdrop-blur-xl rounded-2xl w-full max-w-5xl max-h-[94dvh] sm:max-h-[90vh] flex flex-col border border-white/90 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.95),0_20px_50px_-12px_rgba(2,132,199,0.28)] text-[#0F172A] overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-white/80 flex items-center justify-between bg-gradient-to-r from-sky-100/75 via-emerald-50/75 to-cyan-100/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-white/80 flex items-center justify-between gap-2.5 bg-gradient-to-r from-sky-100/75 via-emerald-50/75 to-cyan-100/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative overflow-hidden p-2 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 text-white shadow-sm shadow-teal-600/25 shrink-0 after:content-[''] after:absolute after:inset-x-0 after:top-0 after:h-1/2 after:bg-white/25 after:pointer-events-none">
               <ScrollText className="w-5 h-5 relative z-10" />
@@ -234,7 +234,7 @@ export const AuditLogModal: React.FC<Props> = ({
               <h2 id="audit-log-modal-title" className="text-sm sm:text-base font-bold tracking-tight text-[#0F172A] truncate">
                 Compliance Audit Trail
               </h2>
-              <p className="text-xs text-[#334155] truncate">
+              <p className="text-[11px] sm:text-xs text-[#334155] truncate">
                 Immutable append-only log of committed GAM documents · {logs.length} total{' '}
                 {logs.length === 1 ? 'entry' : 'entries'}
               </p>
@@ -252,9 +252,9 @@ export const AuditLogModal: React.FC<Props> = ({
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="px-5 py-3 bg-white/45 backdrop-blur-md border-b border-white/80 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-5 py-2.5 sm:py-3 bg-white/45 backdrop-blur-md border-b border-white/80 flex flex-col lg:flex-row lg:flex-wrap lg:items-center justify-between gap-2.5 sm:gap-3 shrink-0">
           {/* Interactive Category Segmented Control */}
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-white/55 backdrop-blur-md rounded-xl border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-white/55 backdrop-blur-md rounded-xl border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] w-full lg:w-auto">
             {filterTabs.map((tab) => (
               <button
                 key={tab.key}
@@ -272,15 +272,15 @@ export const AuditLogModal: React.FC<Props> = ({
           </div>
 
           {/* Search & Actions */}
-          <div className="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
-            <div className="relative flex-1 sm:w-60 min-w-[180px]">
+          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto lg:justify-end">
+            <div className="relative w-full sm:w-60 min-w-0">
               <Search className="w-3.5 h-3.5 text-sky-800 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search Ref No., User ID, Appendix..."
-                className="w-full pl-8 pr-3 py-1.5 bg-white/70 backdrop-blur-md border border-white/85 rounded-xl text-xs text-[#0F172A] placeholder:text-[#334155]/70 focus:outline-none focus:border-teal-400 focus:bg-white/95 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] transition"
+                className="w-full pl-8 pr-3 py-1.5 min-h-[34px] bg-white/70 backdrop-blur-md border border-white/85 rounded-xl text-xs text-[#0F172A] placeholder:text-[#334155]/70 focus:outline-none focus:border-teal-400 focus:bg-white/95 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] transition"
               />
             </div>
 
@@ -288,7 +288,7 @@ export const AuditLogModal: React.FC<Props> = ({
               type="button"
               onClick={onRefresh}
               disabled={isLoading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/70 hover:bg-white/90 border border-white/85 hover:border-teal-400/75 rounded-xl text-xs font-medium text-[#0F172A] transition cursor-pointer whitespace-nowrap disabled:opacity-50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] bg-white/70 hover:bg-white/90 border border-white/85 hover:border-teal-400/75 rounded-xl text-xs font-medium text-[#0F172A] transition cursor-pointer whitespace-nowrap disabled:opacity-50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
               title="Refresh audit logs from Supabase"
             >
               <RefreshCw
@@ -408,51 +408,85 @@ export const AuditLogModal: React.FC<Props> = ({
               </div>
             </div>
           ) : (
-            <table className="w-full text-left border-collapse min-w-[760px]">
-              <thead className="bg-white/75 backdrop-blur-md border-b border-sky-950/10 sticky top-0 z-10">
-                <tr className="text-[11px] font-semibold text-[#0F172A]">
-                  <th className="py-2.5 px-4 whitespace-nowrap">Committed Timestamp</th>
-                  <th className="py-2.5 px-4 whitespace-nowrap">User ID</th>
-                  <th className="py-2.5 px-4 whitespace-nowrap">Document Ref No.</th>
-                  <th className="py-2.5 px-4 whitespace-nowrap">GAM Form</th>
-                  <th className="py-2.5 px-4 whitespace-nowrap">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-sky-950/10 text-xs">
+            <>
+              {/* Mobile Card View (< md) */}
+              <div className="md:hidden divide-y divide-sky-950/10">
                 {filteredLogs.map((entry) => (
-                  <tr
-                    key={entry.id}
-                    className="hover:bg-white/65 transition-colors"
-                  >
-                    <td className="py-2.5 px-4 font-mono tabular-nums text-[11px] text-[#334155] whitespace-nowrap">
-                      {formatAuditTimestamp(entry.committed_at)}
-                    </td>
-                    <td className="py-2.5 px-4 font-mono text-[11px] text-[#0F172A] max-w-[200px] truncate" title={entry.user_id}>
-                      {entry.user_id}
-                    </td>
-                    <td className="py-2.5 px-4 font-mono tabular-nums font-bold text-teal-800 whitespace-nowrap">
-                      {entry.document_reference_no}
-                    </td>
-                    <td className="py-2.5 px-4 text-[#0F172A] whitespace-nowrap">
+                  <div key={entry.id} className="p-3.5 space-y-1.5 bg-white/35">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono tabular-nums font-bold text-xs text-teal-800 break-all">
+                        {entry.document_reference_no}
+                      </span>
+                      <span className="text-[11px] font-semibold text-emerald-800 whitespace-nowrap shrink-0">
+                        Committed &amp; Locked
+                      </span>
+                    </div>
+                    <div className="text-xs text-[#0F172A]">
                       <span className="font-semibold">{entry.appendix_code}</span>
                       <span className="text-[#334155]/60 mx-1.5" aria-hidden="true">·</span>
-                      <span className="font-mono text-[11px] text-[#334155]">
+                      <span className="font-mono text-[11px] text-[#334155] break-all">
                         {entry.table_name}
                       </span>
-                    </td>
-                    <td className="py-2.5 px-4 text-emerald-800 font-semibold whitespace-nowrap">
-                      Committed &amp; Locked
-                    </td>
-                  </tr>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[11px] text-[#334155] font-mono">
+                      <span className="truncate max-w-full" title={entry.user_id}>
+                        {entry.user_id}
+                      </span>
+                      <span className="tabular-nums shrink-0">
+                        {formatAuditTimestamp(entry.committed_at)}
+                      </span>
+                    </div>
+                  </div>
                 ))}
-              </tbody>
-            </table>
+              </div>
+
+              {/* Desktop Ledger Table (>= md) */}
+              <table className="hidden md:table w-full text-left border-collapse min-w-[760px]">
+                <thead className="bg-white/75 backdrop-blur-md border-b border-sky-950/10 sticky top-0 z-10">
+                  <tr className="text-[11px] font-semibold text-[#0F172A]">
+                    <th className="py-2.5 px-4 whitespace-nowrap">Committed Timestamp</th>
+                    <th className="py-2.5 px-4 whitespace-nowrap">User ID</th>
+                    <th className="py-2.5 px-4 whitespace-nowrap">Document Ref No.</th>
+                    <th className="py-2.5 px-4 whitespace-nowrap">GAM Form</th>
+                    <th className="py-2.5 px-4 whitespace-nowrap">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-sky-950/10 text-xs">
+                  {filteredLogs.map((entry) => (
+                    <tr
+                      key={entry.id}
+                      className="hover:bg-white/65 transition-colors"
+                    >
+                      <td className="py-2.5 px-4 font-mono tabular-nums text-[11px] text-[#334155] whitespace-nowrap">
+                        {formatAuditTimestamp(entry.committed_at)}
+                      </td>
+                      <td className="py-2.5 px-4 font-mono text-[11px] text-[#0F172A] max-w-[200px] truncate" title={entry.user_id}>
+                        {entry.user_id}
+                      </td>
+                      <td className="py-2.5 px-4 font-mono tabular-nums font-bold text-teal-800 whitespace-nowrap">
+                        {entry.document_reference_no}
+                      </td>
+                      <td className="py-2.5 px-4 text-[#0F172A] whitespace-nowrap">
+                        <span className="font-semibold">{entry.appendix_code}</span>
+                        <span className="text-[#334155]/60 mx-1.5" aria-hidden="true">·</span>
+                        <span className="font-mono text-[11px] text-[#334155]">
+                          {entry.table_name}
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-4 text-emerald-800 font-semibold whitespace-nowrap">
+                        Committed &amp; Locked
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
           )}
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 bg-white/65 backdrop-blur-md border-t border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] flex flex-wrap items-center justify-between gap-2 text-xs text-[#334155]">
-          <span>
+        <div className="px-4 sm:px-5 py-3 bg-white/65 backdrop-blur-md border-t border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] flex flex-wrap items-center justify-between gap-2 text-xs text-[#334155] shrink-0">
+          <span className="min-w-0">
             Write-Once, Read-Many (WORM) compliance ledger · Rows in <strong className="font-mono text-[#0F172A]">audit_logs</strong> cannot be modified or deleted.
           </span>
           <div className="flex items-center gap-2 ml-auto">
